@@ -1,0 +1,280 @@
+---
+format:
+  pdf:
+    default-image:
+      out-width: "0.3\\linewidth"
+---
+
+# Introduction to Quality
+
+## Learning Outcomes
+
+After studying this chapter, you should be able to:
+
+- Explain the meaning of quality from different perspectives.\
+- Identify the main dimensions of quality in products and services.\
+- Describe the principles of Total Quality Management (TQM).\
+- Relate quality to competitive advantage and personal values.\
+- Recognize the role of international standards such as ISO 9000.\
+- Explain the concept of quality costs.
+
+## The Concept of Quality
+
+Quality has become one of the most important decision factors for customers when choosing among competing products and services. In practice, however, **quality does not have a single universal definition**. Its meaning depends on context and perspective. For example, the production function in an organization may view quality as *conformance to specifications*, while the marketing function may view it as *fitness for use*. Buyers may define it differently depending on their preferences or product category.
+
+At its core, we may view quality as a **measure of goodness inherent to a product or service**. The sections below introduce the main ways quality has been defined.
+
+## Definitions of Quality
+
+### Traditional Definitions
+
+Traditionally, quality has been associated with **fitness for use**. A good product or service must be designed with appropriate features (*quality of design*) and must also conform to those design specifications during production (*quality of conformance*).
+
+### Modern Definition
+
+Modern perspectives emphasize that quality is **inversely proportional to variability**. If variability in critical product characteristics decreases, then quality increases. This is particularly relevant in today’s highly competitive markets.
+
+### Perspectives from Quality Gurus
+
+Different pioneers in quality management offered unique definitions:
+
+-   **Deming**: Quality means satisfying the customer, not merely meeting expectations but exceeding them.\
+-   **Juran**: Fitness for purpose or use, considering design, conformance, and field performance.\
+-   **Crosby**: Conformance to requirements; quality problems arise from the cost of doing things wrong.\
+-   **Feigenbaum**: A total composite of product and service characteristics through which customer expectations are met.\
+-   **Taguchi**: The loss imparted to society from the time a product is shipped.\
+-   **Ishikawa**: Development, design, and service of products that are economical, useful, and satisfactory.
+
+These perspectives underline that **quality is multidimensional** and cannot be restricted to a single view.
+
+## Dimensions of Quality
+
+```{mermaid}
+%%{init: {"theme":"default", "flowchart": {"useMaxWidth": false}} }%%
+%% Product vs Service quality dimensions (Garvin vs SERVQUAL)
+flowchart LR
+  subgraph Product["Product Quality (Garvin’s 8)"]
+    direction TB
+    P1[Performance]
+    P2[Features]
+    P3[Reliability]
+    P4[Conformance]
+    P5[Durability]
+    P6[Serviceability]
+    P7[Aesthetics]
+    P8[Perceived Quality]
+  end
+
+  subgraph Service["Service Quality (SERVQUAL)"]
+    direction TB
+    S1[Tangibles]
+    S2[Reliability]
+    S3[Responsiveness]
+    S4[Assurance]
+    S5[Empathy]
+  end
+```
+
+David Garvin identified **eight dimensions of product quality**:
+
+1.  **Performance** — how efficiently the product achieves its intended purpose.\
+2.  **Features** — the attributes that supplement performance.\
+3.  **Reliability** — the ability to perform consistently over time.\
+4.  **Conformance** — meeting specified tolerances.\
+5.  **Durability** — resistance to stress or trauma.\
+6.  **Serviceability** — ease of repair.\
+7.  **Aesthetics** — sensory characteristics such as look, feel, or sound.\
+8.  **Perceived Quality** — customer’s impression of overall quality.
+
+In services, the SERVQUAL model identifies **five key dimensions**:
+
+-   **Tangibles** (appearance of facilities and personnel),\
+-   **Reliability** (ability to perform dependably),\
+-   **Responsiveness** (willingness to help customers),\
+-   **Assurance** (competence and courtesy of employees),\
+-   **Empathy** (caring, individualized attention).
+
+Together, these frameworks provide a practical way to evaluate both goods and services.
+
+------------------------------------------------------------------------
+
+## Principles of Quality Management
+
+Effective management of quality involves three interrelated activities:
+
+-   **Quality Planning** — identifying customer needs and designing products to meet them.\
+-   **Quality Assurance** — ensuring systems and procedures are in place to maintain quality levels.\
+-   **Quality Control and Improvement** — monitoring outputs and continuously improving processes.
+
+This framework underpins modern approaches such as Total Quality Management (TQM).
+
+## Total Quality Management (TQM)
+
+TQM emerged in the 1980s, inspired by Deming and Juran. It represents a **holistic philosophy of quality improvement** across the entire organization. Key concepts include:
+
+-   **Commitment** — top management must lead the transformation.\
+-   **Customer satisfaction** — all improvements must serve the customer.\
+-   **Participation by all** — employees at all levels are responsible for quality.\
+-   **Measurement and analysis** — decisions must be based on data.\
+-   **Continuous improvement** — quality must be sustained and enhanced over time.
+
+Organizations that implemented TQM typically created **quality councils** and cross-functional teams. Many also invested heavily in training employees in quality tools and methods.
+
+## Quality and Competitive Advantage
+
+High quality provides organizations with a **competitive edge**. It helps attract customers, builds loyalty, and often justifies premium pricing. Companies that consistently deliver superior quality are able to differentiate themselves from competitors and achieve long-term profitability.
+
+## Quality and Personal Values
+
+Quality is not limited to organizations. It also applies to individuals and personal lives. To improve the **quality of life**, one must reflect on purpose, values, and choices. Physical, mental, emotional, and spiritual well-being all contribute to overall quality of life. This broader perspective emphasizes that quality is both a professional and personal pursuit.
+
+------------------------------------------------------------------------
+
+## ISO 9000 Quality Management Systems
+
+The **International Organization for Standardization (ISO)** developed the ISO 9000 series to promote effective quality management systems worldwide.\
+-   **ISO 9000** — principles and definitions.\
+-   **ISO 9001** — requirements for certification (the only standard against which organizations can be certified).\
+-   **ISO 9004** — guidance for going beyond requirements.\
+-   **ISO 19011** — auditing guidelines.
+ISO certification does not guarantee defect-free products but ensures that an organization has systems capable of meeting customer and regulatory requirements. The process involves documentation, audits by third-party registrars, and ongoing surveillance.\
+
+```{mermaid}
+flowchart TB
+  O[Organize & Commit] --> D[Document Processes & Quality Manual]
+  D --> P[Pre-assessment]
+  P --> A[Registration Audit by Registrar]
+  A --> C[Certification Awarded]
+  C --> S[Surveillance Audits & Continual Improvement]
+```
+
+------------------------------------------------------------------------
+
+## Quality Costs
+
+Managing quality involves costs, often divided into two categories:
+
+```{mermaid}
+flowchart LR
+    QC["Quality Costs"] --> QG["Cost of Good Quality"] & QP["Cost of Poor Quality"]
+    QG --> Prev["Prevention: planning, training, design"] & App["Appraisal: inspection, testing, calibration"]
+    QP --> Int["Internal Failures: scrap, rework, downtime"] & Ext["External Failures: complaints, returns, warranty, lost sales"]
+
+```
+
+-   **Cost of Achieving Good Quality**
+    -   *Prevention costs* (planning, training, process design).\
+    -   *Appraisal costs* (inspection, testing, calibration).
+-   **Cost of Poor Quality**
+    -   *Internal failure costs* (scrap, rework, downtime).\
+    -   *External failure costs* (complaints, warranties, returns, lost sales).
+
+Although prevention and appraisal may seem expensive, they are investments that reduce the much larger costs of failures.
+
+------------------------------------------------------------------------
+
+## Exercises 
+
+**Exercise 1.1 — Recognizing Quality Definitions**\
+Match each quality definition to the correct description:  
+1. **Transcendent**  
+2. **User-based**  
+3. **Manufacturing-based**  
+4. **Value-based**
+
+**Descriptions:**  
+- (A) Quality means meeting specifications.  
+- (B) Quality is hard to define but universally recognized (like beauty).  
+- (C) Quality means satisfying the customer.  
+- (D) Quality means providing good value for the price.
+
+::: {.callout-tip collapse="true"}
+### Suggested Answer
+1 → B  
+2 → C  
+3 → A  
+4 → D  
+:::
+
+
+**Exercise 1.2 — Product vs Service Dimensions**\
+A hotel wants to improve guest experience. Which are **product dimensions** and which are **service dimensions**?
+
+- The bed is comfortable.  
+- The receptionist is polite and helpful.  
+- The bathroom is clean and modern.  
+- Check-in is fast and accurate.  
+
+::: {.callout-tip collapse="true"}
+### Suggested Answer
+- **Product:** Comfortable bed, clean bathroom.  
+- **Service:** Polite receptionist, fast check-in.  
+:::
+**Exercise 1.2 — Product vs Service Dimensions**
+
+A new online food delivery service wants to improve customer satisfaction.
+
+**Questions:**\
+1. Which of the following is a *product dimension* of quality?\
+- a) The food is delivered hot and fresh.\
+- b) The delivery driver is polite.\
+2. Which of the following is a *service dimension* of quality?\
+- a) The app shows clear photos of the dishes.\
+- b) The food arrives on time.
+
+::: {.callout-tip collapse="true"}
+### Suggested Answer
+
+1.  **a) Food delivered hot and fresh** → relates to product performance.\
+2.  **b) Food arrives on time** → relates to service responsiveness.\
+:::
+
+
+**Exercise 1.3 — ISO Standards**
+
+A Malaysian electronics company wants to expand into the European Union market.\
+- ISO 9000 explains **basic principles and definitions**.\
+- ISO 9001 requires a **quality management system** to be in place.
+
+**Questions:**\
+1. Which ISO standard will the company need to obtain for customer confidence?\
+- a) ISO 9000\
+- b) ISO 9001\
+- c) ISO 19011\
+2. Why does ISO 9001 certification not guarantee zero defects?\
+- a) Because it only ensures a system is followed, not that every unit is perfect.\
+- b) Because ISO auditors check only one product.
+
+::: {.callout-tip collapse="true"}
+### Suggested Answer
+
+1.  **b) ISO 9001** → required for certification.\
+2.  **a) Ensures systems, not perfection** → ISO checks processes, not every single product.\
+:::
+
+
+**Exercise 1.4 — Quality Costs**
+
+A car manufacturer experiences two types of problems:\
+- Some cars are found with scratches **before leaving the factory**.\
+- Some customers complain about engine failure **after purchase**.
+
+**Questions:**\
+1. Which problem is an *internal failure cost*?\
+- a) Scratches found during inspection.\
+- b) Engine failure after delivery.\
+2. Which problem is an *external failure cost*?\
+- a) Scratches found during inspection.\
+- b) Engine failure after delivery.\
+3. Suggest one action the company can take to reduce external failure costs.\
+- (Write 1–2 sentences)
+
+::: {.callout-tip collapse="true"}
+### Suggested Answer
+
+1.  **a) Scratches during inspection** → discovered before customer.\
+2.  **b) Engine failure after delivery** → discovered by customer.\
+3.  Example: Improve supplier quality checks or add preventive maintenance to reduce defects before delivery.\
+:::
+
+------------------------------------------------------------------------

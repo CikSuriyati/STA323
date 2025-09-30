@@ -1,0 +1,14 @@
+# Appendix — References & Resources
+
+
+## A.1 References
+
+- Use a reference manager (e.g., Zotero) and `bibliography: refs.bib` in YAML.
+
+## A.2 Data & Code
+
+- Place datasets under `data/` and reusable R functions under `R/`.
+
+## A.3 Assessment Rubrics
+
+- Include marking rubrics for test, presentation, and group project.

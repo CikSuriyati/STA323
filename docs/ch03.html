@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; 7 Basic Quality Tools – STA323: Introduction to Quality Control</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch04.html" rel="next">
+<link href="./ch02.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="mermaid-theme" content="neutral">
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/branding.scss">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch03.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">7 Basic Quality Tools</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">STA323: Introduction to Quality Control</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Course Information</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction to Quality</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Philosophies and Framework</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">7 Basic Quality Tools</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Control Charts</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Control Charts for Variables</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Control Charts for Attributes</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Applications in Industry</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Appendix — References &amp; Resources</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#learning-outcomes" id="toc-learning-outcomes" class="nav-link active" data-scroll-target="#learning-outcomes"><span class="header-section-number">4.1</span> Learning Outcomes</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction"><span class="header-section-number">4.2</span> Introduction</a></li>
+  <li><a href="#check-sheet" id="toc-check-sheet" class="nav-link" data-scroll-target="#check-sheet"><span class="header-section-number">4.3</span> Check Sheet</a></li>
+  <li><a href="#pareto-chart" id="toc-pareto-chart" class="nav-link" data-scroll-target="#pareto-chart"><span class="header-section-number">4.4</span> Pareto Chart</a>
+  <ul class="collapse">
+  <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example"><span class="header-section-number">4.4.1</span> Example</a></li>
+  <li><a href="#exercise-1" id="toc-exercise-1" class="nav-link" data-scroll-target="#exercise-1"><span class="header-section-number">4.4.2</span> Exercise 1</a></li>
+  <li><a href="#exercise-2" id="toc-exercise-2" class="nav-link" data-scroll-target="#exercise-2"><span class="header-section-number">4.4.3</span> Exercise 2</a></li>
+  </ul></li>
+  <li><a href="#histogram" id="toc-histogram" class="nav-link" data-scroll-target="#histogram"><span class="header-section-number">4.5</span> Histogram</a>
+  <ul class="collapse">
+  <li><a href="#histogram-with-tolerance-limits" id="toc-histogram-with-tolerance-limits" class="nav-link" data-scroll-target="#histogram-with-tolerance-limits"><span class="header-section-number">4.5.1</span> Histogram with Tolerance Limits</a></li>
+  <li><a href="#exercise-1-1" id="toc-exercise-1-1" class="nav-link" data-scroll-target="#exercise-1-1"><span class="header-section-number">4.5.2</span> Exercise 1</a></li>
+  <li><a href="#exercise-2-1" id="toc-exercise-2-1" class="nav-link" data-scroll-target="#exercise-2-1"><span class="header-section-number">4.5.3</span> Exercise 2</a></li>
+  </ul></li>
+  <li><a href="#cause-and-effect-diagram-fishbone" id="toc-cause-and-effect-diagram-fishbone" class="nav-link" data-scroll-target="#cause-and-effect-diagram-fishbone"><span class="header-section-number">4.6</span> Cause-and-Effect Diagram (Fishbone)</a>
+  <ul class="collapse">
+  <li><a href="#example-1" id="toc-example-1" class="nav-link" data-scroll-target="#example-1"><span class="header-section-number">4.6.1</span> Example</a></li>
+  <li><a href="#student-exercise" id="toc-student-exercise" class="nav-link" data-scroll-target="#student-exercise"><span class="header-section-number">4.6.2</span> Student Exercise</a></li>
+  </ul></li>
+  <li><a href="#scatter-diagram" id="toc-scatter-diagram" class="nav-link" data-scroll-target="#scatter-diagram"><span class="header-section-number">4.7</span> Scatter Diagram</a>
+  <ul class="collapse">
+  <li><a href="#example-2" id="toc-example-2" class="nav-link" data-scroll-target="#example-2"><span class="header-section-number">4.7.1</span> Example</a></li>
+  <li><a href="#exercise-1-2" id="toc-exercise-1-2" class="nav-link" data-scroll-target="#exercise-1-2"><span class="header-section-number">4.7.2</span> Exercise 1</a></li>
+  <li><a href="#exercise-2-machine-speed-vs-defect-rate" id="toc-exercise-2-machine-speed-vs-defect-rate" class="nav-link" data-scroll-target="#exercise-2-machine-speed-vs-defect-rate"><span class="header-section-number">4.7.3</span> Exercise 2: Machine Speed vs Defect Rate</a></li>
+  <li><a href="#exercise-3-temperature-vs-defect-rate-in-production" id="toc-exercise-3-temperature-vs-defect-rate-in-production" class="nav-link" data-scroll-target="#exercise-3-temperature-vs-defect-rate-in-production"><span class="header-section-number">4.7.4</span> Exercise 3: Temperature vs Defect Rate in Production</a></li>
+  </ul></li>
+  <li><a href="#control-charts" id="toc-control-charts" class="nav-link" data-scroll-target="#control-charts"><span class="header-section-number">4.8</span> Control Charts</a></li>
+  <li><a href="#flow-chart" id="toc-flow-chart" class="nav-link" data-scroll-target="#flow-chart"><span class="header-section-number">4.9</span> Flow Chart</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">7 Basic Quality Tools</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="learning-outcomes" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="learning-outcomes"><span class="header-section-number">4.1</span> Learning Outcomes</h2>
+<p>By the end of this chapter, you should be able to:<br>
+- Identify and explain the <strong>seven basic quality tools (7QC tools)</strong>.<br>
+- Apply each tool to analyze, monitor, and improve processes.<br>
+- Construct and interpret quality tools (check sheet, Pareto, histogram, etc.).<br>
+- Use quality tools to support process improvement and decision-making.</p>
+</section>
+<section id="introduction" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="introduction"><span class="header-section-number">4.2</span> Introduction</h2>
+<p>The <strong>seven basic tools of quality</strong> are a powerful collection of problem-solving techniques.<br>
+They are useful in achieving process stability and improving capability through reduction of variability.</p>
+<p>The seven tools include:<br>
+1. Check Sheet<br>
+2. Pareto Chart<br>
+3. Run and Control Charts<br>
+4. Cause-and-Effect (Fishbone) Diagram<br>
+5. Histogram<br>
+6. Scatter Diagram<br>
+7. Flow Chart</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Key Idea:</strong> These tools are called <em>basic</em> because they can be used by almost anyone in the organization, not just quality engineers.</p>
+</div>
+</div>
+</section>
+<section id="check-sheet" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="check-sheet"><span class="header-section-number">4.3</span> Check Sheet</h2>
+<p>A <strong>check sheet</strong> is one of the simplest tools used in the early stages of process improvement. A <strong>check sheet</strong> is a structured form used to collect and record data in real time. It helps classify defects, problems, or events as they occur, so that patterns can be analyzed later.</p>
+<section id="features" class="level4" data-number="4.3.0.1">
+<h4 data-number="4.3.0.1" class="anchored" data-anchor-id="features"><span class="header-section-number">4.3.0.1</span> Features</h4>
+<ul>
+<li><p>Categories of defects/problems are predefined.</p></li>
+<li><p>Tallies (marks) are recorded during inspection or service.</p></li>
+<li><p>Totals are calculated after data collection.</p></li>
+<li><p>Easy to use at the shop floor, service counters, or during audits.</p></li>
+<li><p><strong>Purpose:</strong> To collect historical or current operating data about a process.<br>
+</p></li>
+<li><p><strong>Advantages:</strong></p>
+<ul>
+<li>Simplifies data collection and analysis.</li>
+<li>Highlights problem areas by frequency of defect, location, or cause.</li>
+</ul></li>
+<li><p><strong>Design considerations:</strong> Clearly specify the type of data to be collected, part number, operation, date, analyst, and any other useful information.</p></li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Remember:</strong> A check sheet is not analysis by itself—it is a <em>data collection tool</em>. Interpretation comes after tallying results.</p>
+</div>
+</div>
+</section>
+<section id="example-completed-check-sheet" class="level4" data-number="4.3.0.2">
+<h4 data-number="4.3.0.2" class="anchored" data-anchor-id="example-completed-check-sheet"><span class="header-section-number">4.3.0.2</span> Example — Completed Check Sheet</h4>
+<p><strong>Scenario</strong><br>
+An inspector recorded defects during the inspection of 20 bottled drinks.</p>
+<p><strong>Raw Inspection Data (extract)</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Bottle No.</th>
+<th>Defect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Wrong label</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Leaking cap</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Underfill</td>
+</tr>
+<tr class="even">
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Completed Check Sheet</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Defect Type</th>
+<th>Tally</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Leaking cap</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Wrong label</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Broken bottle</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Underfill</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Overfill</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td></td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to Interpret the Check Sheet:</strong></p>
+<ol type="1">
+<li><strong>Identify most frequent defect:</strong>
+<ul>
+<li>Leaking cap = 9 → this is the biggest problem.</li>
+</ul></li>
+<li><strong>Identify least frequent defects:</strong>
+<ul>
+<li>Broken bottle, Underfill, Overfill = 2 each → lower priority.</li>
+</ul></li>
+<li><strong>Calculate percentages (optional):</strong>
+<ul>
+<li>Leaking cap: 9/20 = 45%</li>
+<li>Wrong label: 7/20 = 35%</li>
+<li>Others (2 each): 10% each</li>
+</ul></li>
+<li><strong>Decision-making:</strong>
+<ul>
+<li>Focus improvement on <strong>Leaking caps</strong> first, since nearly half of all defects are due to this issue.<br>
+</li>
+<li>Wrong labels also need attention, while the other three categories are less critical for now.</li>
+</ul></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>👉 <strong>Key Point:</strong><br>
+A check sheet makes patterns clear at a glance → instead of scattered notes, you instantly see which defect dominates. This sets the stage for the <strong>Pareto chart</strong> in the next session. &nbsp;</p>
+</div>
+</div>
+</section>
+<section id="exercise-check-sheet" class="level4" data-number="4.3.0.3">
+<h4 data-number="4.3.0.3" class="anchored" data-anchor-id="exercise-check-sheet"><span class="header-section-number">4.3.0.3</span> Exercise — Check Sheet</h4>
+<p><strong>Objective:</strong> Practice designing, using, and interpreting a check sheet.</p>
+<p><strong>Step 1: Prepare the Check Sheet</strong></p>
+<p>You are a supervisor in a bottled drink production line.<br>
+Common defects are:</p>
+<ul>
+<li><p>Leaking cap</p></li>
+<li><p>Wrong label</p></li>
+<li><p>Broken bottle</p></li>
+<li><p>Underfill</p></li>
+<li><p>Overfill</p></li>
+</ul>
+<p>Design a check sheet with defect categories, tally marks, and totals.</p>
+<p><strong>Step 2: Inspection Data</strong></p>
+<p>During a shift, 20 bottles were inspected with the following results:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Bottle No.</th>
+<th>Defect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Wrong label</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Leaking cap</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Underfill</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Leaking cap</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Overfill</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Wrong label</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Leaking cap</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Broken bottle</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Leaking cap</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Wrong label</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Leaking cap</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Underfill</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Overfill</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Wrong label</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Leaking cap</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Broken bottle</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Wrong label</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Leaking cap</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Leaking cap</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Wrong label</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 3: Complete the Check Sheet</strong></p>
+<p>Template (fill with tallies and totals):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Defect Type</th>
+<th>Tally</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Leaking cap</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Wrong label</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Broken bottle</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Underfill</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Overfill</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 4: Answer the Questions</strong></p>
+<ol type="1">
+<li>Fill in the tally marks and totals for each defect type.<br>
+</li>
+<li>Which defect occurred most frequently?<br>
+</li>
+<li>Which defect occurred least frequently?<br>
+</li>
+<li>Calculate the <strong>percentage</strong> of each defect type.<br>
+</li>
+<li>Explain why a check sheet is a useful first step before creating a <strong>Pareto chart</strong>.</li>
+</ol>
+</section>
+</section>
+<section id="pareto-chart" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="pareto-chart"><span class="header-section-number">4.4</span> Pareto Chart</h2>
+<p>The <strong>Pareto principle</strong> (80/20 rule) was popularized by Juran: <em>80% of problems are often caused by 20% of factors</em>.</p>
+<ul>
+<li><p><strong>Purpose:</strong> Rank causes of problems by frequency.<br>
+</p></li>
+<li><p><strong>Structure:</strong> Histogram + cumulative percentage line.<br>
+</p></li>
+<li><p><strong>Application:</strong> Helps prioritize the most significant issues.</p></li>
+</ul>
+<p>A <strong>Pareto chart</strong> ranks problem categories (e.g., defect types, complaint reasons) from highest to lowest frequency and overlays the <strong>cumulative percentage</strong>. It is based on the <strong>Pareto principle (80/20 rule)</strong>: a few causes (the <em>vital few</em>) account for most of the effect, while many causes (the <em>useful many</em>) contribute far less.</p>
+<p><strong>Why use it</strong></p>
+<ul>
+<li><p>Focus limited resources on the <strong>biggest impact</strong> items first.</p></li>
+<li><p>Makes priorities visible and defensible to management.</p></li>
+<li><p>Forms the bridge from <strong>Check Sheet → Pareto → Root cause (Fishbone)</strong>.</p></li>
+</ul>
+<p><strong>When to use</strong></p>
+<ul>
+<li><p>After collecting <strong>categorical counts</strong> (e.g., via a check sheet).</p></li>
+<li><p>When you must <strong>prioritize</strong> among many causes.</p></li>
+<li><p>Before investing time in deeper analysis.</p></li>
+</ul>
+<p><strong>Data needed</strong></p>
+<ul>
+<li><p>A list of categories and their counts over a defined period.</p></li>
+<li><p>(Optional) weights such as <strong>cost</strong>, <strong>time lost</strong>, <strong>RM impact</strong> for a <strong>weighted Pareto</strong>.</p></li>
+</ul>
+<p><strong>How to construct (steps)</strong></p>
+<p>1. <strong>List categories</strong> and their <strong>counts</strong> (from a check sheet).</p>
+<p>2. <strong>Sort</strong> categories <strong>descending</strong> by count.</p>
+<p>3. Compute <strong>cumulative counts</strong> and <strong>cumulative %</strong><br>
+<span class="math display">\[
+\mathrm{Cum\%}_i \;=\;
+\frac{\sum_{k=1}^{i} \mathrm{Count}_k}{\sum_{k=1}^{n} \mathrm{Count}_k}\times 100\%
+\]</span> 4. Draw bars (left→right, tallest to shortest) and a <strong>cumulative % line</strong>.</p>
+<p>5. Read off the <strong>80% point</strong> to separate <strong>vital few</strong> from <strong>useful many</strong>.</p>
+<p>6. Translate findings into <strong>actions</strong> (owner, timeline, next tool = Fishbone).</p>
+<p><strong>Quick example of the table you build before plotting</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Category</th>
+<th style="text-align: right;">Count</th>
+<th style="text-align: right;">Cum Count</th>
+<th style="text-align: right;">Cum %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Late delivery</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">40%</td>
+</tr>
+<tr class="even">
+<td>Wrong item</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">65%</td>
+</tr>
+<tr class="odd">
+<td>Damaged product</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">80%</td>
+</tr>
+<tr class="even">
+<td>Billing error</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="odd">
+<td>Poor service</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to interpret</strong></p>
+<p>- Identify the <strong>few categories</strong> that push the cumulative line up to about <strong>80%</strong>.<br>
+- Start improvement there (largest, most correctable, highest cost impact).<br>
+- Rebuild the Pareto after actions to verify improvement.</p>
+<p><strong>Common pitfalls</strong></p>
+<p>- <strong>Overlapping categories</strong> (double counting) → define categories clearly.<br>
+- <strong>Too little data</strong> (short period) → risk of noise; extend time window.<br>
+- <strong>Mixing levels</strong> (root cause + symptom) → keep one level per chart.<br>
+- <strong>Ignoring stratification</strong> (shift, line, customer) → consider separate Paretos.</p>
+<p><strong>Useful variations</strong></p>
+<p>- <strong>Weighted Pareto</strong> (by cost, RM, minutes lost) to capture <em>impact</em>, not just frequency.<br>
+- <strong>Time-slice Pareto</strong> (before/after) to show improvement.<br>
+- <strong>Stacked Pareto</strong> for quick stratification (e.g., by shift).</p>
+<section id="example" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="example"><span class="header-section-number">4.4.1</span> Example</h3>
+<p>A company records the following types of customer complaints in one month:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Complaint Type</th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Late delivery</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>Wrong item</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>Damaged product</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Billing error</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>Poor customer service</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Task:</strong> Construct a Pareto chart and interpret the results.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch03_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>📘 <strong>Answer &amp; Interpretation:</strong><br>
+- The Pareto chart shows <strong>Late delivery (40)</strong> and <strong>Wrong item (25)</strong> together account for ~65% of all complaints.<br>
+- Following the <strong>80/20 rule</strong>, the company should focus first on improving delivery times and order accuracy.<br>
+- Fixing these two issues will solve the majority of customer dissatisfaction.</p>
+<hr>
+</section>
+<section id="exercise-1" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="exercise-1"><span class="header-section-number">4.4.2</span> Exercise 1</h3>
+<p>A factory recorded defects in 100 products during inspection:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Defect Type</th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Scratches</td>
+<td>45</td>
+</tr>
+<tr class="even">
+<td>Dents</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>Missing parts</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Color mismatch</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Task for Students:</strong><br>
+1. Construct a Pareto chart for the defects.<br>
+2. Identify which two defect types should be addressed first.<br>
+3. Interpret the results using the 80/20 principle.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch03_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Answer &amp; Interpretation:</strong><br>
+- The two largest categories are <strong>Scratches (45)</strong> and <strong>Dents (25)</strong> → together they account for 70% of defects.<br>
+- According to the <strong>Pareto principle</strong>, focusing on reducing scratches and dents will yield the greatest improvement.<br>
+- Once these are reduced, attention can shift to less frequent issues (missing parts, color mismatches).</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2" class="level3" data-number="4.4.3">
+<h3 data-number="4.4.3" class="anchored" data-anchor-id="exercise-2"><span class="header-section-number">4.4.3</span> Exercise 2</h3>
+<p><strong>Question:</strong><br>
+A restaurant collected customer complaints through comment cards. The data are:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Complaint</th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Dirty Dishes</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Dirty Silverware</td>
+<td>56</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Inattentive Service</td>
+<td>136</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Cold Food</td>
+<td>80</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Wrong Order</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Overpaid</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Total</strong></td>
+<td><strong>400</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Construct a <strong>Pareto chart</strong> and explain which problems should be investigated first.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch03_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Answer &amp; Interpretation:</strong><br>
+-Scratches + Dents (70%) represent the vital few problems.</p>
+<p>-According to the Pareto principle, addressing these two will eliminate most defects.</p>
+<p>-Focus improvement on preventing scratches and dents (e.g., packaging, handling, storage).</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="histogram" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="histogram"><span class="header-section-number">4.5</span> Histogram</h2>
+<p>A <strong>histogram</strong> is a bar graph that shows the frequency distribution of data.<br>
+It helps visualize how values are spread, whether the process is stable, and whether patterns like skewness or outliers exist.</p>
+<section id="features-1" class="level4" data-number="4.5.0.1">
+<h4 data-number="4.5.0.1" class="anchored" data-anchor-id="features-1"><span class="header-section-number">4.5.0.1</span> Features</h4>
+<ul>
+<li>Data are grouped into intervals (bins).<br>
+</li>
+<li>Bars represent the frequency of observations in each interval.<br>
+</li>
+<li>Useful for analyzing variability, central tendency, and spread.</li>
+</ul>
+</section>
+<section id="advantages" class="level4" data-number="4.5.0.2">
+<h4 data-number="4.5.0.2" class="anchored" data-anchor-id="advantages"><span class="header-section-number">4.5.0.2</span> Advantages</h4>
+<ul>
+<li>Easy visualization of process behavior.<br>
+</li>
+<li>Helps detect unusual patterns (e.g., skew, bimodal).<br>
+</li>
+<li>Basis for deciding if process improvement is needed.</li>
+</ul>
+<hr>
+</section>
+<section id="example-exam-scores" class="level4" data-number="4.5.0.3">
+<h4 data-number="4.5.0.3" class="anchored" data-anchor-id="example-exam-scores"><span class="header-section-number">4.5.0.3</span> Example — Exam Scores</h4>
+<p>A class of 30 students had their test scores recorded (out of 100):</p>
+<p><code>45, 50, 52, 53, 55, 56, 57, 58, 60, 60, 62, 63, 65, 65, 66, 67, 68, 70, 72, 73, 74, 75, 76, 78, 80, 82, 83, 85, 88, 90</code></p>
+<p><strong>Step 1 — Group into intervals (bins of 10 marks):</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Interval</th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>40–49</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>50–59</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>60–69</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>70–79</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>80–89</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>90–99</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2 — Histogram (Conceptual Representation)</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch03_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="interpretation" class="level4" data-number="4.5.0.4">
+<h4 data-number="4.5.0.4" class="anchored" data-anchor-id="interpretation"><span class="header-section-number">4.5.0.4</span> Interpretation</h4>
+<ol type="1">
+<li>Most students scored between <strong>60–69 marks</strong> (9 students).<br>
+</li>
+<li>Distribution is <strong>roughly bell-shaped</strong>, slightly skewed to the right.<br>
+</li>
+<li>Only 1 low score (45) and 1 very high score (90).<br>
+</li>
+<li>Suggests overall performance is <strong>satisfactory</strong>, but there is room to push more students above 80.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The histogram allows instructors to <strong>visualize class performance</strong> and identify where most students lie, whether results are consistent, and whether interventions are needed.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="histogram-with-tolerance-limits" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="histogram-with-tolerance-limits"><span class="header-section-number">4.5.1</span> Histogram with Tolerance Limits</h3>
+<p>In quality control, histograms are often used to compare data against <strong>tolerance limits</strong> (specifications set by the customer or industry).<br>
+If too many observations fall outside the limits, the process is considered <strong>out of control</strong>.</p>
+<hr>
+<section id="example-shaft-diameter" class="level4" data-number="4.5.1.1">
+<h4 data-number="4.5.1.1" class="anchored" data-anchor-id="example-shaft-diameter"><span class="header-section-number">4.5.1.1</span> Example — Shaft Diameter</h4>
+<p>A machine produces steel shafts.<br>
+The design specification (tolerance limits) requires shaft diameters to be within:</p>
+<ul>
+<li><strong>Lower Specification Limit (LSL) = 9.85 mm</strong><br>
+</li>
+<li><strong>Upper Specification Limit (USL) = 10.15 mm</strong></li>
+</ul>
+<p>A sample of 40 shafts was measured (in mm):</p>
+<p><code>9.83, 9.87, 9.88, 9.89, 9.90, 9.91, 9.92, 9.93, 9.94, 9.95, 9.95, 9.96, 9.97, 9.97, 9.98, 9.99, 10.00, 10.00, 10.01, 10.02, 10.03, 10.04, 10.04, 10.05, 10.06, 10.07, 10.08, 10.09, 10.10, 10.11, 10.12, 10.13, 10.14, 10.14, 10.15, 10.16, 10.17, 10.18, 10.20, 10.21</code></p>
+<hr>
+</section>
+<section id="create-histogram-with-limits" class="level4" data-number="4.5.1.2">
+<h4 data-number="4.5.1.2" class="anchored" data-anchor-id="create-histogram-with-limits"><span class="header-section-number">4.5.1.2</span> Create Histogram with Limits</h4>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch03_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Step 2 — Interpretation<br>
+-The majority of shafts fall between 9.90 mm and 10.10 mm, well within tolerance.<br>
+-A few values (e.g., 9.83, 10.20, 10.21) fall outside the limits.<br>
+-This suggests the process is generally capable, but some adjustments or monitoring may be required to reduce defects.</p>
+</section>
+</section>
+<section id="exercise-1-1" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="exercise-1-1"><span class="header-section-number">4.5.2</span> Exercise 1</h3>
+<p>A workshop measured the lengths of 50 metal rods.<br>
+The grouped frequency distribution is shown below:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Length Interval (cm)</th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>14.8 – 15.0</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>15.1 – 15.3</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>15.4 – 15.6</td>
+<td>18</td>
+</tr>
+<tr class="even">
+<td>15.7 – 15.9</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Task for Students:</strong><br>
+1. Plot the histogram using the grouped data.<br>
+2. Shade the bars in the blank graph below.<br>
+3. Identify which class interval has the highest frequency.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch03_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretation:</strong><br>
+- The histogram shows that the 15.4–15.6 cm interval has the highest frequency (18 rods).<br>
+- Most rods cluster around the mid-range (15.1–15.6 cm).<br>
+- The distribution is fairly symmetric, with fewer rods at the shorter and longer ends.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2-1" class="level3" data-number="4.5.3">
+<h3 data-number="4.5.3" class="anchored" data-anchor-id="exercise-2-1"><span class="header-section-number">4.5.3</span> Exercise 2</h3>
+<p>A bottling plant fills 500 ml soft drink bottles. A sample of 40 bottles was taken and grouped as follows:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Fill Volume (ml)</th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>490–494</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>495–499</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>500–504</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>505–509</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>510–514</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tasks for Students:</strong></p>
+<ol type="1">
+<li>Draw a histogram of the data.<br>
+</li>
+<li>Add the specification limits at <strong>495 ml</strong> and <strong>510 ml</strong>.<br>
+</li>
+<li>Comment on whether the process appears capable of meeting specifications.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch03_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="cause-and-effect-diagram-fishbone" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="cause-and-effect-diagram-fishbone"><span class="header-section-number">4.6</span> Cause-and-Effect Diagram (Fishbone)</h2>
+<p>A <strong>cause-and-effect diagram</strong> (also called a <em>fishbone</em> or <em>Ishikawa diagram</em>) helps teams brainstorm and categorize potential causes of a problem.<br>
+It organizes ideas into categories that branch from the main “spine” leading to the effect (problem).</p>
+<p><strong>Why use it</strong> - To explore <strong>all possible causes</strong> of a problem systematically.<br>
+- To encourage team brainstorming and prevent overlooking factors.<br>
+- To structure causes into categories that can later be verified with data.</p>
+<p><strong>When to use</strong> - After a Pareto chart identifies a major problem category.<br>
+- When the cause of a problem is unclear.<br>
+- In team root cause analysis sessions.</p>
+<p><strong>How to construct</strong><br>
+1. Define the <strong>problem (effect)</strong> clearly and place it at the head of the fish.<br>
+2. Draw the <strong>spine</strong> (horizontal arrow).<br>
+3. Identify <strong>major cause categories</strong> (commonly the <strong>6M</strong> for manufacturing:<br>
+Man, Machine, Method, Material, Measurement, Mother Nature/Environment).<br>
+4. Brainstorm <strong>specific causes</strong> under each category.<br>
+5. Review the diagram to select causes for deeper analysis or testing.</p>
+<p><strong>Common pitfalls</strong><br>
+- Treating brainstormed causes as <strong>facts</strong> without verification.<br>
+- Using <strong>too few categories</strong> (important factors may be missed).<br>
+- Confusing <strong>symptoms</strong> with root causes.</p>
+<hr>
+<section id="example-1" class="level3" data-number="4.6.1">
+<h3 data-number="4.6.1" class="anchored" data-anchor-id="example-1"><span class="header-section-number">4.6.1</span> Example</h3>
+<p>A factory reports a <strong>high defect rate in product assembly</strong>. The quality team constructs a fishbone diagram to explore possible causes.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+    Effect["High Defect Rate in Assembly"]:::effect
+
+    subgraph M1["Man"]
+        M1a["Inadequate training"]
+        M1b["Fatigue / overtime"]
+    end
+
+    subgraph M2["Machine"]
+        M2a["Worn-out tools"]
+        M2b["Irregular maintenance"]
+    end
+
+    subgraph M3["Method"]
+        M3a["No standardized process"]
+        M3b["Incorrect work sequence"]
+    end
+
+    subgraph M4["Material"]
+        M4a["Poor supplier quality"]
+        M4b["Incorrect material spec"]
+    end
+
+    subgraph M5["Measurement"]
+        M5a["Inaccurate gauges"]
+        M5b["Inconsistent inspection"]
+    end
+
+    subgraph M6["Environment"]
+        M6a["Dust in work area"]
+        M6b["High temperature"]
+    end
+
+    M1 --&gt; Effect
+    M2 --&gt; Effect
+    M3 --&gt; Effect
+    M4 --&gt; Effect
+    M5 --&gt; Effect
+    M6 --&gt; Effect
+
+    classDef effect fill=#f9f,stroke=#333,stroke-width=2px;
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Answer &amp; Interpretation</strong><br>
+- The diagram highlights that <strong>training</strong>, <strong>tool condition</strong>, and <strong>supplier quality</strong> are possible drivers of the defect rate.<br>
+- Next step: collect <strong>data</strong> to test which causes are significant (e.g., compare defect rate by operator, by supplier lot).</p>
+<hr>
+</section>
+<section id="student-exercise" class="level3" data-number="4.6.2">
+<h3 data-number="4.6.2" class="anchored" data-anchor-id="student-exercise"><span class="header-section-number">4.6.2</span> Student Exercise</h3>
+<p>A customer service department faces a problem of <strong>high complaint resolution time</strong>.</p>
+<p><strong>Task for Students</strong><br>
+1. Draw a fishbone diagram for the problem.<br>
+2. Use at least <strong>5 categories</strong> (e.g., People, Process, Technology, Policy, Environment).<br>
+3. Suggest at least <strong>2 causes under each category</strong>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution (Sample Fishbone)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<svg width="672" height="480" viewbox="0.00 0.00 347.56 692.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 688)">
+<title>fishbone</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-688 343.56,-688 343.56,4 -4,4"></polygon>
+<!-- Effect -->
+<g id="node1" class="node">
+<title>Effect</title>
+<path fill="lightpink" stroke="black" d="M327.54,-360C327.54,-360 149.61,-360 149.61,-360 143.61,-360 137.61,-354 137.61,-348 137.61,-348 137.61,-336 137.61,-336 137.61,-330 143.61,-324 149.61,-324 149.61,-324 327.54,-324 327.54,-324 333.54,-324 339.54,-330 339.54,-336 339.54,-336 339.54,-348 339.54,-348 339.54,-354 333.54,-360 327.54,-360"></path>
+<text text-anchor="middle" x="238.58" y="-337.8" font-family="Helvetica,sans-Serif" font-size="14.00">High Defect Rate in Assembly</text>
+</g>
+<!-- Man -->
+<g id="node2" class="node">
+<title>Man</title>
+<polygon fill="lightblue" stroke="black" points="77.8,-586 23.8,-586 23.8,-550 77.8,-550 77.8,-586"></polygon>
+<text text-anchor="middle" x="50.8" y="-563.8" font-family="Helvetica,sans-Serif" font-size="14.00">Man</text>
+</g>
+<!-- Man&#45;&gt;Effect -->
+<g id="edge1" class="edge">
+<title>Man-&gt;Effect</title>
+<path fill="none" stroke="black" d="M67.18,-549.79C78.11,-536.05 92.43,-516.32 101.59,-497 126.92,-443.61 95.59,-410.57 137.59,-369 140.92,-365.71 144.59,-362.81 148.52,-360.26"></path>
+</g>
+<!-- M1 -->
+<g id="node8" class="node">
+<title>M1</title>
+<polygon fill="white" stroke="black" points="306.45,-630 170.7,-630 170.7,-594 306.45,-594 306.45,-630"></polygon>
+<text text-anchor="middle" x="238.58" y="-607.8" font-family="Helvetica,sans-Serif" font-size="14.00">Inadequate training</text>
+</g>
+<!-- Man&#45;&gt;M1 -->
+<g id="edge7" class="edge">
+<title>Man-&gt;M1</title>
+<path fill="none" stroke="black" d="M78.02,-574.21C102.02,-579.9 138.58,-588.55 170.65,-596.15"></path>
+</g>
+<!-- M2 -->
+<g id="node9" class="node">
+<title>M2</title>
+<polygon fill="white" stroke="black" points="302.62,-684 174.53,-684 174.53,-648 302.62,-648 302.62,-684"></polygon>
+<text text-anchor="middle" x="238.58" y="-661.8" font-family="Helvetica,sans-Serif" font-size="14.00">Fatigue / overtime</text>
+</g>
+<!-- Man&#45;&gt;M2 -->
+<g id="edge8" class="edge">
+<title>Man-&gt;M2</title>
+<path fill="none" stroke="black" d="M68.89,-586C85.14,-602.1 110.98,-625.23 137.59,-639 149.01,-644.91 161.85,-649.62 174.43,-653.35"></path>
+</g>
+<!-- Machine -->
+<g id="node3" class="node">
+<title>Machine</title>
+<polygon fill="lightblue" stroke="black" points="85.21,-488 16.38,-488 16.38,-452 85.21,-452 85.21,-488"></polygon>
+<text text-anchor="middle" x="50.8" y="-465.8" font-family="Helvetica,sans-Serif" font-size="14.00">Machine</text>
+</g>
+<!-- Machine&#45;&gt;Effect -->
+<g id="edge2" class="edge">
+<title>Machine-&gt;Effect</title>
+<path fill="none" stroke="black" d="M66.9,-451.66C90.29,-423.33 133.1,-371.85 137.59,-369 142.91,-365.63 148.64,-362.68 154.57,-360.09"></path>
+</g>
+<!-- Mach1 -->
+<g id="node10" class="node">
+<title>Mach1</title>
+<polygon fill="white" stroke="black" points="292.11,-522 185.04,-522 185.04,-486 292.11,-486 292.11,-522"></polygon>
+<text text-anchor="middle" x="238.58" y="-499.8" font-family="Helvetica,sans-Serif" font-size="14.00">Worn-out tools</text>
+</g>
+<!-- Machine&#45;&gt;Mach1 -->
+<g id="edge9" class="edge">
+<title>Machine-&gt;Mach1</title>
+<path fill="none" stroke="black" d="M85.44,-476.16C113.15,-481.23 152.93,-488.51 184.86,-494.35"></path>
+</g>
+<!-- Mach2 -->
+<g id="node11" class="node">
+<title>Mach2</title>
+<polygon fill="white" stroke="black" points="314.76,-576 162.39,-576 162.39,-540 314.76,-540 314.76,-576"></polygon>
+<text text-anchor="middle" x="238.58" y="-553.8" font-family="Helvetica,sans-Serif" font-size="14.00">Irregular maintenance</text>
+</g>
+<!-- Machine&#45;&gt;Mach2 -->
+<g id="edge10" class="edge">
+<title>Machine-&gt;Mach2</title>
+<path fill="none" stroke="black" d="M72.68,-488.08C89.28,-501.62 113.63,-519.69 137.59,-531 145.4,-534.68 153.79,-537.93 162.28,-540.79"></path>
+</g>
+<!-- Method -->
+<g id="node4" class="node">
+<title>Method</title>
+<polygon fill="lightblue" stroke="black" points="81.99,-400 19.6,-400 19.6,-364 81.99,-364 81.99,-400"></polygon>
+<text text-anchor="middle" x="50.8" y="-377.8" font-family="Helvetica,sans-Serif" font-size="14.00">Method</text>
+</g>
+<!-- Method&#45;&gt;Effect -->
+<g id="edge3" class="edge">
+<title>Method-&gt;Effect</title>
+<path fill="none" stroke="black" d="M82.06,-375.48C101.59,-371.28 128.05,-365.58 153.59,-360.08"></path>
+</g>
+<!-- Meth1 -->
+<g id="node12" class="node">
+<title>Meth1</title>
+<polygon fill="white" stroke="black" points="323.94,-414 153.21,-414 153.21,-378 323.94,-378 323.94,-414"></polygon>
+<text text-anchor="middle" x="238.58" y="-391.8" font-family="Helvetica,sans-Serif" font-size="14.00">No standardized process</text>
+</g>
+<!-- Method&#45;&gt;Meth1 -->
+<g id="edge11" class="edge">
+<title>Method-&gt;Meth1</title>
+<path fill="none" stroke="black" d="M82.06,-384.28C101.49,-385.74 127.77,-387.73 153.19,-389.64"></path>
+</g>
+<!-- Meth2 -->
+<g id="node13" class="node">
+<title>Meth2</title>
+<polygon fill="white" stroke="black" points="322.59,-468 154.56,-468 154.56,-432 322.59,-432 322.59,-468"></polygon>
+<text text-anchor="middle" x="238.58" y="-445.8" font-family="Helvetica,sans-Serif" font-size="14.00">Incorrect work sequence</text>
+</g>
+<!-- Method&#45;&gt;Meth2 -->
+<g id="edge12" class="edge">
+<title>Method-&gt;Meth2</title>
+<path fill="none" stroke="black" d="M82.18,-398.19C98.34,-406.36 118.71,-416 137.59,-423 146.28,-426.22 155.51,-429.23 164.73,-432"></path>
+</g>
+<!-- Material -->
+<g id="node5" class="node">
+<title>Material</title>
+<polygon fill="lightblue" stroke="black" points="83.59,-333 18,-333 18,-297 83.59,-297 83.59,-333"></polygon>
+<text text-anchor="middle" x="50.8" y="-310.8" font-family="Helvetica,sans-Serif" font-size="14.00">Material</text>
+</g>
+<!-- Material&#45;&gt;Effect -->
+<g id="edge4" class="edge">
+<title>Material-&gt;Effect</title>
+<path fill="none" stroke="black" d="M83.73,-319.64C98.88,-321.84 117.9,-324.61 137.35,-327.43"></path>
+</g>
+<!-- Mat1 -->
+<g id="node14" class="node">
+<title>Mat1</title>
+<polygon fill="white" stroke="black" points="309.92,-252 167.23,-252 167.23,-216 309.92,-216 309.92,-252"></polygon>
+<text text-anchor="middle" x="238.58" y="-229.8" font-family="Helvetica,sans-Serif" font-size="14.00">Poor supplier quality</text>
+</g>
+<!-- Material&#45;&gt;Mat1 -->
+<g id="edge13" class="edge">
+<title>Material-&gt;Mat1</title>
+<path fill="none" stroke="black" d="M76.23,-296.86C92.82,-285.24 115.67,-270.6 137.59,-261 146.9,-256.93 156.97,-253.33 167.01,-250.21"></path>
+</g>
+<!-- Mat2 -->
+<g id="node15" class="node">
+<title>Mat2</title>
+<polygon fill="white" stroke="black" points="317.18,-306 159.97,-306 159.97,-270 317.18,-270 317.18,-306"></polygon>
+<text text-anchor="middle" x="238.58" y="-283.8" font-family="Helvetica,sans-Serif" font-size="14.00">Incorrect material spec</text>
+</g>
+<!-- Material&#45;&gt;Mat2 -->
+<g id="edge14" class="edge">
+<title>Material-&gt;Mat2</title>
+<path fill="none" stroke="black" d="M83.73,-310.36C104.69,-307.31 133.06,-303.19 159.72,-299.31"></path>
+</g>
+<!-- Measure -->
+<g id="node6" class="node">
+<title>Measure</title>
+<polygon fill="lightblue" stroke="black" points="101.39,-252 0.2,-252 0.2,-216 101.39,-216 101.39,-252"></polygon>
+<text text-anchor="middle" x="50.8" y="-229.8" font-family="Helvetica,sans-Serif" font-size="14.00">Measurement</text>
+</g>
+<!-- Measure&#45;&gt;Effect -->
+<g id="edge5" class="edge">
+<title>Measure-&gt;Effect</title>
+<path fill="none" stroke="black" d="M68.84,-252.03C89.16,-273.18 122.31,-306.45 137.59,-315 143.63,-318.38 150.12,-321.35 156.78,-323.97"></path>
+</g>
+<!-- Meas1 -->
+<g id="node16" class="node">
+<title>Meas1</title>
+<polygon fill="white" stroke="black" points="304.27,-144 172.88,-144 172.88,-108 304.27,-108 304.27,-144"></polygon>
+<text text-anchor="middle" x="238.58" y="-121.8" font-family="Helvetica,sans-Serif" font-size="14.00">Inaccurate gauges</text>
+</g>
+<!-- Measure&#45;&gt;Meas1 -->
+<g id="edge15" class="edge">
+<title>Measure-&gt;Meas1</title>
+<path fill="none" stroke="black" d="M66.29,-215.81C81.97,-197.34 108.63,-169.21 137.59,-153 148.42,-146.94 160.67,-142.19 172.8,-138.47"></path>
+</g>
+<!-- Meas2 -->
+<g id="node17" class="node">
+<title>Meas2</title>
+<polygon fill="white" stroke="black" points="317.22,-198 159.93,-198 159.93,-162 317.22,-162 317.22,-198"></polygon>
+<text text-anchor="middle" x="238.58" y="-175.8" font-family="Helvetica,sans-Serif" font-size="14.00">Inconsistent inspection</text>
+</g>
+<!-- Measure&#45;&gt;Meas2 -->
+<g id="edge16" class="edge">
+<title>Measure-&gt;Meas2</title>
+<path fill="none" stroke="black" d="M101.6,-217.95C113.37,-214.26 125.9,-210.42 137.59,-207 147.77,-204.02 158.57,-200.99 169.17,-198.07"></path>
+</g>
+<!-- Env -->
+<g id="node7" class="node">
+<title>Env</title>
+<polygon fill="lightblue" stroke="black" points="97.89,-144 3.7,-144 3.7,-108 97.89,-108 97.89,-144"></polygon>
+<text text-anchor="middle" x="50.8" y="-121.8" font-family="Helvetica,sans-Serif" font-size="14.00">Environment</text>
+</g>
+<!-- Env&#45;&gt;Effect -->
+<g id="edge6" class="edge">
+<title>Env-&gt;Effect</title>
+<path fill="none" stroke="black" d="M64.74,-144.3C75.62,-160.29 91.06,-184.41 101.59,-207 122.98,-252.85 100.79,-280.28 137.59,-315 141.12,-318.33 145.02,-321.26 149.17,-323.84"></path>
+</g>
+<!-- Env1 -->
+<g id="node18" class="node">
+<title>Env1</title>
+<polygon fill="white" stroke="black" points="301.01,-36 176.14,-36 176.14,0 301.01,0 301.01,-36"></polygon>
+<text text-anchor="middle" x="238.58" y="-13.8" font-family="Helvetica,sans-Serif" font-size="14.00">Dust in work area</text>
+</g>
+<!-- Env&#45;&gt;Env1 -->
+<g id="edge17" class="edge">
+<title>Env-&gt;Env1</title>
+<path fill="none" stroke="black" d="M66.29,-107.81C81.97,-89.34 108.63,-61.21 137.59,-45 149.36,-38.41 162.81,-33.37 175.96,-29.53"></path>
+</g>
+<!-- Env2 -->
+<g id="node19" class="node">
+<title>Env2</title>
+<polygon fill="white" stroke="black" points="300.74,-90 176.41,-90 176.41,-54 300.74,-54 300.74,-90"></polygon>
+<text text-anchor="middle" x="238.58" y="-67.8" font-family="Helvetica,sans-Serif" font-size="14.00">High temperature</text>
+</g>
+<!-- Env&#45;&gt;Env2 -->
+<g id="edge18" class="edge">
+<title>Env-&gt;Env2</title>
+<path fill="none" stroke="black" d="M98,-111.08C110.79,-107.05 124.7,-102.77 137.59,-99 150.1,-95.34 163.55,-91.59 176.39,-88.09"></path>
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Interpretation</strong><br>
+- Likely key factors: <strong>staff experience</strong> and <strong>system speed</strong>.<br>
+- Action: invest in training, improve CRM performance, and simplify escalation workflow.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="scatter-diagram" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="scatter-diagram"><span class="header-section-number">4.7</span> Scatter Diagram</h2>
+<p>A <strong>scatter diagram</strong> plots two variables on a Cartesian plane to show their relationship.<br>
+It helps determine whether changes in one variable are associated with changes in another.</p>
+<p><strong>Why use it</strong><br>
+- To detect <strong>correlation</strong> between variables (positive, negative, or none).<br>
+- To explore possible <strong>cause–effect</strong> links before deeper analysis.<br>
+- To support regression analysis or control charts.</p>
+<p><strong>When to use</strong><br>
+- After measurement data for <strong>two variables</strong> is available.<br>
+- When you suspect that <strong>X influences Y</strong>.<br>
+- As a diagnostic tool to guide problem-solving teams.</p>
+<p><strong>How to construct</strong><br>
+1. Collect <strong>paired data</strong> (X and Y).<br>
+2. Plot each pair as a point on the graph.<br>
+3. Visually inspect the pattern:<br>
+- <strong>Positive correlation</strong> → points rise together.<br>
+- <strong>Negative correlation</strong> → one rises as the other falls.<br>
+- <strong>No correlation</strong> → random scatter.<br>
+4. (Optional) Fit a line/trend using correlation or regression.</p>
+<p><strong>Common pitfalls</strong><br>
+- Assuming correlation = causation.<br>
+- Too small a dataset (random noise may mislead).<br>
+- Hidden third variables influencing both X and Y.</p>
+<hr>
+<section id="example-2" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="example-2"><span class="header-section-number">4.7.1</span> Example</h3>
+<p>A machine’s <strong>speed setting (X: units/hour)</strong> and the <strong>defect rate (Y: % defective)</strong> were recorded:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Speed (units/hour)</th>
+<th>Defect Rate (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>100</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>110</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>120</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>130</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>140</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>150</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Task:</strong> Plot the scatter diagram and interpret the results.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch03_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Answer &amp; Interpretation</strong><br>
+- The plot shows a <strong>positive correlation</strong>: as machine speed increases, defect rate also increases.<br>
+- Action: Management must balance productivity (higher speed) against quality (lower defects).<br>
+- Further steps: analyze root causes (e.g., heat, vibration at higher speeds).</p>
+<hr>
+</section>
+<section id="exercise-1-2" class="level3" data-number="4.7.2">
+<h3 data-number="4.7.2" class="anchored" data-anchor-id="exercise-1-2"><span class="header-section-number">4.7.2</span> Exercise 1</h3>
+<p>A packaging line records <strong>temperature (°C)</strong> and <strong>number of defects per batch</strong>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Temperature (°C)</th>
+<th>Defects (per batch)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>20</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>24</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>28</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tasks for Students</strong><br>
+1. Plot a scatter diagram of Temperature vs Defects.<br>
+2. Comment on the type of correlation observed.<br>
+3. Suggest one practical action based on the trend.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch03_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Answer &amp; Interpretation</strong><br>
+- Strong <strong>positive correlation</strong>: higher temperature leads to more defects.<br>
+- Practical action: <strong>control ambient temperature</strong> (e.g., install cooling, adjust machine parameters) to reduce defects.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2-machine-speed-vs-defect-rate" class="level3" data-number="4.7.3">
+<h3 data-number="4.7.3" class="anchored" data-anchor-id="exercise-2-machine-speed-vs-defect-rate"><span class="header-section-number">4.7.3</span> Exercise 2: Machine Speed vs Defect Rate</h3>
+<p>A production manager suspects that the machine speed may affect the defect rate. The following data were collected:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Machine Speed (units/hour)</th>
+<th>Defect Rate (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>100</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>120</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>140</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>160</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>180</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>200</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tasks:</strong><br>
+1. Construct a scatter plot of machine speed vs defect rate.<br>
+2. Comment on the relationship.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch03_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretation</strong><br>
+• As machine speed increases, defect rate decreases. • The relationship is negative correlation. • A fitted trend line (red) shows the downward pattern.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-3-temperature-vs-defect-rate-in-production" class="level3" data-number="4.7.4">
+<h3 data-number="4.7.4" class="anchored" data-anchor-id="exercise-3-temperature-vs-defect-rate-in-production"><span class="header-section-number">4.7.4</span> Exercise 3: Temperature vs Defect Rate in Production</h3>
+<p>In a semiconductor manufacturing process, engineers suspect that <strong>higher furnace temperature</strong> may increase the defect rate in wafers. The following data were collected:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Furnace Temperature (°C)</th>
+<th>Defect Rate (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>450</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>460</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>470</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>480</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>490</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>500</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>510</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tasks:</strong><br>
+1. Construct a scatter plot of furnace temperature vs defect rate.<br>
+2. Comment on whether there is evidence of a positive correlation.<br>
+3. Suggest a control action that could be taken if temperature is found to strongly influence defect rate.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch03_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Suggested Answer</strong></p>
+<ul>
+<li>The scatter plot shows a <strong>positive correlation</strong>: as temperature increases, defect rate also increases.<br>
+</li>
+<li>This suggests that excessive heat damages the wafers.<br>
+</li>
+<li><strong>Control Action:</strong> Keep furnace temperature within an optimal range (e.g., below 480°C) using a control chart to monitor variation.<br>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="control-charts" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="control-charts"><span class="header-section-number">4.8</span> Control Charts</h2>
+<p>Control charts are one of the <strong>seven basic quality tools</strong>.<br>
+They are used to monitor a process over time and distinguish between:</p>
+<ul>
+<li><strong>Common cause variation</strong> → natural, random variation inherent in the process.<br>
+</li>
+<li><strong>Special cause variation</strong> → unusual variation caused by specific, identifiable factors.</li>
+</ul>
+<p>A control chart typically includes:<br>
+- A <strong>center line</strong> (average performance).<br>
+- <strong>Upper Control Limit (UCL)</strong> and <strong>Lower Control Limit (LCL)</strong> which represent the expected range of variation.</p>
+<p>As long as data points fall within the control limits and show no unusual patterns, the process is said to be <strong>in control</strong>.<br>
+If points fall outside the limits or show trends/runs, this signals a potential problem that needs investigation.</p>
+<p>Control charts are especially useful for:<br>
+- Tracking production processes.<br>
+- Identifying early signs of process shifts.<br>
+- Reducing variability and ensuring consistent quality.</p>
+<p><strong>Types of Control Charts:</strong><br>
+- <strong>X̄–R Chart</strong> → Monitors sample means and ranges (continuous data).<br>
+- <strong>p-Chart</strong> → Proportion defective (attribute data).<br>
+- <strong>np-Chart</strong> → Number defective when sample size is constant.<br>
+- <strong>c/u-Chart</strong> → Count of defects per unit</p>
+<hr>
+</section>
+<section id="flow-chart" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="flow-chart"><span class="header-section-number">4.9</span> Flow Chart</h2>
+<p>A diagram showing the sequence of steps in a process.<br>
+- Helps visualize the workflow, identify bottlenecks, and analyze process efficiency.<br>
+- Example: Steps in handling a customer complaint.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch02.html" class="pagination-link" aria-label="Philosophies and Framework">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Philosophies and Framework</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch04.html" class="pagination-link" aria-label="Control Charts">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Control Charts</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Control Charts for Attributes – STA323: Introduction to Quality Control</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch07.html" rel="next">
+<link href="./ch05.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/branding.scss">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch06.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Control Charts for Attributes</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">STA323: Introduction to Quality Control</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Course Information</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction to Quality</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Philosophies and Framework</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">7 Basic Quality Tools</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Control Charts</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Control Charts for Variables</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Control Charts for Attributes</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Applications in Industry</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Appendix — References &amp; Resources</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#learning-outcomes" id="toc-learning-outcomes" class="nav-link active" data-scroll-target="#learning-outcomes"><span class="header-section-number">7.1</span> Learning Outcomes</a></li>
+  <li><a href="#p-chart-proportion-nonconforming" id="toc-p-chart-proportion-nonconforming" class="nav-link" data-scroll-target="#p-chart-proportion-nonconforming"><span class="header-section-number">7.2</span> p-Chart (Proportion Nonconforming)</a>
+  <ul class="collapse">
+  <li><a href="#example-p-chart" id="toc-example-p-chart" class="nav-link" data-scroll-target="#example-p-chart"><span class="header-section-number">7.2.1</span> Example — p-Chart</a></li>
+  <li><a href="#exercise-1-p-chart" id="toc-exercise-1-p-chart" class="nav-link" data-scroll-target="#exercise-1-p-chart"><span class="header-section-number">7.2.2</span> Exercise 1 — p-Chart</a></li>
+  <li><a href="#exercise-2---p-chart" id="toc-exercise-2---p-chart" class="nav-link" data-scroll-target="#exercise-2---p-chart"><span class="header-section-number">7.2.3</span> Exercise 2 - p-Chart</a></li>
+  </ul></li>
+  <li><a href="#np-chart-number-nonconforming" id="toc-np-chart-number-nonconforming" class="nav-link" data-scroll-target="#np-chart-number-nonconforming"><span class="header-section-number">7.3</span> np-Chart (Number Nonconforming)</a>
+  <ul class="collapse">
+  <li><a href="#when-to-use-np-chart" id="toc-when-to-use-np-chart" class="nav-link" data-scroll-target="#when-to-use-np-chart"><span class="header-section-number">7.3.1</span> When to Use np-Chart</a></li>
+  <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example"><span class="header-section-number">7.3.2</span> Example</a></li>
+  <li><a href="#exercise-1-np-chart" id="toc-exercise-1-np-chart" class="nav-link" data-scroll-target="#exercise-1-np-chart"><span class="header-section-number">7.3.3</span> Exercise 1 — np-Chart</a></li>
+  <li><a href="#exercise-2-np-chart" id="toc-exercise-2-np-chart" class="nav-link" data-scroll-target="#exercise-2-np-chart"><span class="header-section-number">7.3.4</span> Exercise 2 — np-Chart</a></li>
+  </ul></li>
+  <li><a href="#c-chart-nonconformities" id="toc-c-chart-nonconformities" class="nav-link" data-scroll-target="#c-chart-nonconformities"><span class="header-section-number">7.4</span> c-Chart (Nonconformities)</a>
+  <ul class="collapse">
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction"><span class="header-section-number">7.4.1</span> Introduction</a></li>
+  <li><a href="#when-to-use" id="toc-when-to-use" class="nav-link" data-scroll-target="#when-to-use"><span class="header-section-number">7.4.2</span> When to Use</a></li>
+  <li><a href="#construction-steps" id="toc-construction-steps" class="nav-link" data-scroll-target="#construction-steps"><span class="header-section-number">7.4.3</span> Construction Steps</a></li>
+  <li><a href="#key-notes" id="toc-key-notes" class="nav-link" data-scroll-target="#key-notes"><span class="header-section-number">7.4.4</span> Key Notes</a></li>
+  <li><a href="#example-c-chart-for-printing-errors" id="toc-example-c-chart-for-printing-errors" class="nav-link" data-scroll-target="#example-c-chart-for-printing-errors"><span class="header-section-number">7.4.5</span> Example — c-Chart for Printing Errors</a></li>
+  <li><a href="#exercise-1-c-chart" id="toc-exercise-1-c-chart" class="nav-link" data-scroll-target="#exercise-1-c-chart"><span class="header-section-number">7.4.6</span> Exercise 1 — c-Chart</a></li>
+  <li><a href="#exercise-2-c-chart-defects-in-castings" id="toc-exercise-2-c-chart-defects-in-castings" class="nav-link" data-scroll-target="#exercise-2-c-chart-defects-in-castings"><span class="header-section-number">7.4.7</span> Exercise 2 — c-Chart (Defects in Castings)</a></li>
+  </ul></li>
+  <li><a href="#u-chart-nonconformities-per-unit" id="toc-u-chart-nonconformities-per-unit" class="nav-link" data-scroll-target="#u-chart-nonconformities-per-unit"><span class="header-section-number">7.5</span> u-Chart (Nonconformities per Unit)</a>
+  <ul class="collapse">
+  <li><a href="#introduction-1" id="toc-introduction-1" class="nav-link" data-scroll-target="#introduction-1"><span class="header-section-number">7.5.1</span> Introduction</a></li>
+  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation"><span class="header-section-number">7.5.2</span> Interpretation</a></li>
+  <li><a href="#example-conceptual" id="toc-example-conceptual" class="nav-link" data-scroll-target="#example-conceptual"><span class="header-section-number">7.5.3</span> Example (Conceptual)</a></li>
+  <li><a href="#exercise-1-u-chart" id="toc-exercise-1-u-chart" class="nav-link" data-scroll-target="#exercise-1-u-chart"><span class="header-section-number">7.5.4</span> Exercise 1 — u-Chart</a></li>
+  <li><a href="#exercise-2-u-chart" id="toc-exercise-2-u-chart" class="nav-link" data-scroll-target="#exercise-2-u-chart"><span class="header-section-number">7.5.5</span> Exercise 2 — u-Chart</a></li>
+  </ul></li>
+  <li><a href="#exercise-3-u-chart-service-patient-record-errors" id="toc-exercise-3-u-chart-service-patient-record-errors" class="nav-link" data-scroll-target="#exercise-3-u-chart-service-patient-record-errors"><span class="header-section-number">7.6</span> Exercise 3 — u-Chart (Service: Patient Record Errors)</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">7.7</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Control Charts for Attributes</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="learning-outcomes" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="learning-outcomes"><span class="header-section-number">7.1</span> Learning Outcomes</h2>
+<ul>
+<li>Construct and interpret <strong>p, np, c, and u charts</strong>.<br>
+</li>
+<li>Select the most appropriate attribute control chart based on the type of data.<br>
+</li>
+<li>Distinguish between <strong>proportion defective, number defective, number of nonconformities,</strong> and <strong>nonconformities per unit</strong>.</li>
+</ul>
+<hr>
+</section>
+<section id="p-chart-proportion-nonconforming" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="p-chart-proportion-nonconforming"><span class="header-section-number">7.2</span> p-Chart (Proportion Nonconforming)</h2>
+<p>A <strong>p-chart</strong> monitors the <strong>proportion of defective units</strong> in a sample.<br>
+- Each item is classified as <strong>conforming</strong> or <strong>nonconforming</strong>.<br>
+- Sample size (n) can vary.</p>
+<p><strong>Formulae:</strong><br>
+<span class="math display">\[
+\bar{p} = \frac{\sum d}{\sum n}
+\]</span></p>
+<p><span class="math display">\[
+UCL = \bar{p} + 3 \sqrt{\frac{\bar{p}(1-\bar{p})}{n}}
+\]</span></p>
+<p><span class="math display">\[
+LCL = \bar{p} - 3 \sqrt{\frac{\bar{p}(1-\bar{p})}{n}}
+\]</span></p>
+<p>(If LCL &lt; 0, set LCL = 0.)</p>
+<section id="example-p-chart" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="example-p-chart"><span class="header-section-number">7.2.1</span> Example — p-Chart</h3>
+<p><strong>Problem:</strong><br>
+A company inspects <strong>10 samples</strong> of size (n = 100) electronic components each day.<br>
+The number of defective components in each sample is recorded below:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Sample</th>
+<th>Defectives (d)</th>
+<th>Sample Size (n)</th>
+<th>Proportion Defective (p)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>8</td>
+<td>100</td>
+<td>0.08</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>5</td>
+<td>100</td>
+<td>0.05</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>12</td>
+<td>100</td>
+<td>0.12</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>9</td>
+<td>100</td>
+<td>0.09</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>7</td>
+<td>100</td>
+<td>0.07</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>6</td>
+<td>100</td>
+<td>0.06</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>10</td>
+<td>100</td>
+<td>0.10</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>4</td>
+<td>100</td>
+<td>0.04</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>11</td>
+<td>100</td>
+<td>0.11</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>8</td>
+<td>100</td>
+<td>0.08</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>Step 1: Calculate overall proportion defective</strong><br>
+<span class="math display">\[
+\bar{p} = \frac{\sum d}{\sum n} = \frac{80}{1000} = 0.08
+\]</span></p>
+<hr>
+<p><strong>Step 2: Control Limits</strong><br>
+Since (n = 100) for all samples:</p>
+<p><span class="math display">\[
+UCL = \bar{p} + 3 \sqrt{\frac{\bar{p}(1-\bar{p})}{n}}
+\]</span> <span class="math display">\[
+= 0.08 + 3 \sqrt{\frac{0.08(0.92)}{100}}
+\]</span> <span class="math display">\[
+= 0.08 + 0.0816 = 0.1616
+\]</span></p>
+<p><span class="math display">\[
+LCL = \bar{p} - 3 \sqrt{\frac{\bar{p}(1-\bar{p})}{n}}
+\]</span><br>
+<span class="math display">\[
+= 0.08 - 0.0816 = -0.0016 \approx 0
+\]</span></p>
+<p>Thus:<br>
+- <strong>UCL = 0.162</strong><br>
+- <strong>CL = 0.080</strong><br>
+- <strong>LCL = 0</strong></p>
+<hr>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch06_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>List of 11
+ $ call      : language qcc(data = defectives, type = "p", sizes = sample_size, main = "p-Chart for Defective Components")
+ $ type      : chr "p"
+ $ data.name : chr "defectives"
+ $ data      : num [1:10, 1] 8 5 12 9 7 6 10 4 11 8
+  ..- attr(*, "dimnames")=List of 2
+ $ statistics: Named num [1:10] 0.08 0.05 0.12 0.09 0.07 0.06 0.1 0.04 0.11 0.08
+  ..- attr(*, "names")= chr [1:10] "1" "2" "3" "4" ...
+ $ sizes     : num [1:10] 100 100 100 100 100 100 100 100 100 100
+ $ center    : num 0.08
+ $ std.dev   : num 0.271
+ $ nsigmas   : num 3
+ $ limits    : num [1:10, 1:2] 0 0 0 0 0 0 0 0 0 0 ...
+  ..- attr(*, "dimnames")=List of 2
+ $ violations:List of 2
+ - attr(*, "class")= chr "qcc"</code></pre>
+</div>
+</div>
+<p><strong>Step 3: Interpretation</strong><br>
+- All sample proportions fall between 0 and 0.162.<br>
+- The process is <strong>in control</strong>.<br>
+- No evidence of special causes of variation.</p>
+<p>The p-chart shows that all 10 samples are within control limits. <strong>Conclusion:</strong> The production process is stable with an average defect rate of 8%.</p>
+</section>
+<section id="exercise-1-p-chart" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="exercise-1-p-chart"><span class="header-section-number">7.2.2</span> Exercise 1 — p-Chart</h3>
+<p><strong>Problem:</strong><br>
+A factory inspects samples of (n = 200) light bulbs each day for 7 days.<br>
+The number of defectives observed is given below:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Sample</th>
+<th>Defectives (d)</th>
+<th>Sample Size (n)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>12</td>
+<td>200</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>8</td>
+<td>200</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>15</td>
+<td>200</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>20</td>
+<td>200</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>10</td>
+<td>200</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>18</td>
+<td>200</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>9</td>
+<td>200</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tasks for Students:</strong><br>
+1. Calculate the overall proportion defective <span class="math inline">\(\bar{p}\)</span>.<br>
+2. Construct a <strong>p-chart</strong> for the data.<br>
+3. Determine whether the process is in control.</p>
+<hr>
+</section>
+<section id="exercise-2---p-chart" class="level3" data-number="7.2.3">
+<h3 data-number="7.2.3" class="anchored" data-anchor-id="exercise-2---p-chart"><span class="header-section-number">7.2.3</span> Exercise 2 - p-Chart</h3>
+<p>A factory inspects samples of <strong>150 light bulbs</strong> each day for defects.<br>
+The number of defectives found over 10 consecutive days is shown below:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Day</th>
+<th>Number Defective</th>
+<th>Sample Size</th>
+<th>Proportion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>12</td>
+<td>150</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>9</td>
+<td>150</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>15</td>
+<td>150</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>7</td>
+<td>150</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>11</td>
+<td>150</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>13</td>
+<td>150</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>10</td>
+<td>150</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>8</td>
+<td>150</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>14</td>
+<td>150</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>9</td>
+<td>150</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tasks for Students:</strong><br>
+1. Construct a <strong>p-Chart</strong> for the process.<br>
+2. Calculate the <strong>center line</strong> <span class="math inline">\((\bar{p})\)</span> and the <strong>control limits</strong>.<br>
+3. Determine whether the process is in control.</p>
+<hr>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Step 1: Calculate <span class="math inline">\(\bar{p}\)</span>: <span class="math display">\[
+\bar{p} = \frac{\text{Total Defectives}}{\text{Total Inspected}} =
+\frac{12+9+15+7+11+13+10+8+14+9}{10 \times 150} = \frac{108}{1500} = 0.072
+\]</span></p>
+<p>Step 2: Control Limits: <span class="math display">\[
+UCL = \bar{p} + 3\sqrt{\frac{\bar{p}(1-\bar{p})}{n}} \quad , \quad
+LCL = \bar{p} - 3\sqrt{\frac{\bar{p}(1-\bar{p})}{n}}
+\]</span></p>
+<p><span class="math display">\[
+UCL = 0.072 + 3\sqrt{\frac{0.072 \times 0.928}{150}} \approx 0.137
+\]</span> <span class="math display">\[
+LCL = 0.072 - 3\sqrt{\frac{0.072 \times 0.928}{150}} \approx 0.007
+\]</span></p>
+<p>Step 3: Interpretation:<br>
+• All points fall within 0.007 – 0.137.<br>
+• No nonrandom pattern is observed.<br>
+• ✅ The process is in statistical control.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch06_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "List of 11"                                                                                                                                                   
+ [2] " $ call      : language qcc(data = defectives, type = \"p\", sizes = sample_size, main = \"p-Chart for Light Bulb Defects\",      xlab = \"Day| __truncated__"
+ [3] " $ type      : chr \"p\""                                                                                                                                     
+ [4] " $ data.name : chr \"defectives\""                                                                                                                            
+ [5] " $ data      : num [1:10, 1] 12 9 15 7 11 13 10 8 14 9"                                                                                                       
+ [6] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                        
+ [7] " $ statistics: Named num [1:10] 0.08 0.06 0.1 0.0467 0.0733 ..."                                                                                              
+ [8] "  ..- attr(*, \"names\")= chr [1:10] \"1\" \"2\" \"3\" \"4\" ..."                                                                                             
+ [9] " $ sizes     : num [1:10] 150 150 150 150 150 150 150 150 150 150"                                                                                            
+[10] " $ center    : num 0.072"                                                                                                                                     
+[11] " $ std.dev   : num 0.258"                                                                                                                                     
+[12] " $ nsigmas   : num 3"                                                                                                                                         
+[13] " $ limits    : num [1:10, 1:2] 0.00868 0.00868 0.00868 0.00868 0.00868 ..."                                                                                   
+[14] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                        
+[15] " $ violations:List of 2"                                                                                                                                      
+[16] " - attr(*, \"class\")= chr \"qcc\""                                                                                                                           </code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="np-chart-number-nonconforming" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="np-chart-number-nonconforming"><span class="header-section-number">7.3</span> np-Chart (Number Nonconforming)</h2>
+<p>An <strong>np-chart</strong> monitors the <strong>number of defective items</strong> in a sample of fixed size (n).<br>
+- Easier to interpret than p-chart when (n) is constant.</p>
+<p>The <strong>np-Chart</strong> is a control chart used for <strong>attribute data</strong> where the number of nonconforming (defective) units in a sample is counted. Unlike the p-Chart (which monitors the <em>proportion</em> defective), the np-Chart directly monitors the <strong>number of defectives</strong> per sample.</p>
+<section id="when-to-use-np-chart" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="when-to-use-np-chart"><span class="header-section-number">7.3.1</span> When to Use np-Chart</h3>
+<ul>
+<li>The quality characteristic is recorded as <strong>conforming or nonconforming</strong>.<br>
+</li>
+<li>The <strong>sample size (n)</strong> is <strong>constant</strong>.<br>
+</li>
+<li>You are interested in the <strong>count of defectives</strong>, not the proportion.</li>
+</ul>
+<p>Example:<br>
+- Counting the number of defective bulbs in a batch of 100 inspected bulbs daily.<br>
+- Recording the number of incomplete application forms in each group of 50.</p>
+<p><strong>Formulae:</strong><br>
+<span class="math display">\[
+\bar{np} = n \cdot \bar{p}
+\]</span></p>
+<p><span class="math display">\[
+UCL = \bar{np} + 3 \sqrt{n \bar{p} (1-\bar{p})}
+\]</span></p>
+<p><span class="math display">\[
+LCL = \bar{np} - 3 \sqrt{n \bar{p} (1-\bar{p})}
+\]</span></p>
+</section>
+<section id="example" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="example"><span class="header-section-number">7.3.2</span> Example</h3>
+<p>A factory inspects <strong>n = 100 bottles</strong> every day. The number of defective bottles over 10 days is recorded below:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Day</th>
+<th>Defectives</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\bar{p} = \frac{90}{1000} = 0.09\)</span><br>
+<span class="math inline">\(CL = n\bar{p} = 100 \times 0.09 = 9\)</span> <span class="math inline">\(UCL = 9 + 3\sqrt{100 \times 0.09 \times 0.91} \approx 9 + 8.64 = 17.64\)</span><br>
+<span class="math inline">\(LCL = 9 - 8.64 \approx 0.36 \; \Rightarrow \; 0\)</span></p>
+<p><strong>Interpretation:</strong> All points should be compared against the control limits (0 to 18). If any points fall outside or display a trend, the process may be out of control.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch06_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "List of 11"                                                                                                                                                   
+ [2] " $ call      : language qcc(data = defectives, type = \"np\", sizes = sizes, main = \"np-Chart: Number of Defective Bottles\",      xlab = \"D| __truncated__"
+ [3] " $ type      : chr \"np\""                                                                                                                                    
+ [4] " $ data.name : chr \"defectives\""                                                                                                                            
+ [5] " $ data      : num [1:10, 1] 8 12 7 9 10 11 6 8 12 7"                                                                                                         
+ [6] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                        
+ [7] " $ statistics: Named num [1:10] 8 12 7 9 10 11 6 8 12 7"                                                                                                      
+ [8] "  ..- attr(*, \"names\")= chr [1:10] \"1\" \"2\" \"3\" \"4\" ..."                                                                                             
+ [9] " $ sizes     : num [1:10] 100 100 100 100 100 100 100 100 100 100"                                                                                            
+[10] " $ center    : num 9"                                                                                                                                         
+[11] " $ std.dev   : num 2.86"                                                                                                                                      
+[12] " $ nsigmas   : num 3"                                                                                                                                         
+[13] " $ limits    : num [1, 1:2] 0.415 17.585"                                                                                                                     
+[14] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                        
+[15] " $ violations:List of 2"                                                                                                                                      
+[16] " - attr(*, \"class\")= chr \"qcc\""                                                                                                                           </code></pre>
+</div>
+</div>
+<hr>
+<div class="{callout-tip}">
+<p>💡 <strong>Tip for np-Chart:</strong><br>
+Use np-charts when the <strong>sample size is constant</strong>. If the sample size varies, use a <strong>p-chart</strong> instead.</p>
+</div>
+</section>
+<section id="exercise-1-np-chart" class="level3" data-number="7.3.3">
+<h3 data-number="7.3.3" class="anchored" data-anchor-id="exercise-1-np-chart"><span class="header-section-number">7.3.3</span> Exercise 1 — np-Chart</h3>
+<p>A factory inspects <strong>10 samples of size n = 100 bottles each</strong>.<br>
+The number of defective bottles recorded is:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Sample</th>
+<th>Number Defective</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tasks for Students:</strong><br>
+1. Construct an <strong>np-chart</strong> for these data.<br>
+2. Interpret whether the process appears to be in control.</p>
+<hr>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ch06_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "List of 11"                                                                                                                                                   
+ [2] " $ call      : language qcc(data = defectives, type = \"np\", sizes = sizes, main = \"np-Chart: Number of Defective Bottles\",      xlab = \"S| __truncated__"
+ [3] " $ type      : chr \"np\""                                                                                                                                    
+ [4] " $ data.name : chr \"defectives\""                                                                                                                            
+ [5] " $ data      : num [1:10, 1] 8 12 7 9 10 11 6 8 12 7"                                                                                                         
+ [6] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                        
+ [7] " $ statistics: Named num [1:10] 8 12 7 9 10 11 6 8 12 7"                                                                                                      
+ [8] "  ..- attr(*, \"names\")= chr [1:10] \"1\" \"2\" \"3\" \"4\" ..."                                                                                             
+ [9] " $ sizes     : num [1:10] 100 100 100 100 100 100 100 100 100 100"                                                                                            
+[10] " $ center    : num 9"                                                                                                                                         
+[11] " $ std.dev   : num 2.86"                                                                                                                                      
+[12] " $ nsigmas   : num 3"                                                                                                                                         
+[13] " $ limits    : num [1, 1:2] 0.415 17.585"                                                                                                                     
+[14] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                        
+[15] " $ violations:List of 2"                                                                                                                                      
+[16] " - attr(*, \"class\")= chr \"qcc\""                                                                                                                           </code></pre>
+</div>
+</div>
+<p><strong>Answer</strong><br>
+</p>
+<pre><code>•   CL = average number defective = 9.
+•   UCL ≈ 16, LCL ≈ 2.
+•   The np-chart shows that all points fall within the control limits.
+•   The process appears to be in statistical control.</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2-np-chart" class="level3" data-number="7.3.4">
+<h3 data-number="7.3.4" class="anchored" data-anchor-id="exercise-2-np-chart"><span class="header-section-number">7.3.4</span> Exercise 2 — np-Chart</h3>
+<p>A factory inspects samples of <strong>n = 80 light bulbs</strong> for defects.<br>
+The following number of defective bulbs was recorded for 10 samples:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Sample</th>
+<th>Defectives</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tasks for Students:</strong><br>
+1. Compute the average number defective <span class="math inline">\((\bar{np})\)</span>.<br>
+2. Calculate the control limits (CL, UCL, LCL).<br>
+3. Construct the np-chart.<br>
+4. Interpret whether the process is in control.</p>
+<hr>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Remember:<br>
+- <span class="math inline">\(\bar{np} = \frac{\text{Total Defectives}}{\text{Number of Samples}}\)</span><br>
+- <span class="math inline">\(\bar{p} = \frac{\bar{np}}{n}\)</span> - UCL/LCL use the formula with <span class="math inline">\(3\sigma\)</span>.</p>
+<p>Step 1: <span class="math display">\[
+\bar{np} = \frac{71}{10} = 7.1
+\]</span></p>
+<p>Step 2: <span class="math display">\[
+\bar{p} = \frac{7.1}{80} = 0.08875
+\]</span></p>
+<p><span class="math display">\[
+UCL = 7.1 + 3\sqrt{80 \times 0.08875 \times (1-0.08875)} \approx 14.5
+\]</span> <span class="math display">\[
+LCL = 7.1 - 3\sqrt{80 \times 0.08875 \times (1-0.08875)} \approx -0.3 ;; \Rightarrow ; 0
+\]</span></p>
+<p>Step 3: Plot chart above.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ch06_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "List of 11"                                                                                                                                                   
+ [2] " $ call      : language qcc(data = defectives2, type = \"np\", sizes = sizes2, main = \"np-Chart: Defective Light Bulbs\",      xlab = \"Sampl| __truncated__"
+ [3] " $ type      : chr \"np\""                                                                                                                                    
+ [4] " $ data.name : chr \"defectives2\""                                                                                                                           
+ [5] " $ data      : num [1:10, 1] 6 9 4 7 8 5 10 6 9 7"                                                                                                            
+ [6] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                        
+ [7] " $ statistics: Named num [1:10] 6 9 4 7 8 5 10 6 9 7"                                                                                                         
+ [8] "  ..- attr(*, \"names\")= chr [1:10] \"1\" \"2\" \"3\" \"4\" ..."                                                                                             
+ [9] " $ sizes     : num [1:10] 80 80 80 80 80 80 80 80 80 80"                                                                                                      
+[10] " $ center    : num 7.1"                                                                                                                                       
+[11] " $ std.dev   : num 2.54"                                                                                                                                      
+[12] " $ nsigmas   : num 3"                                                                                                                                         
+[13] " $ limits    : num [1, 1:2] 0 14.7"                                                                                                                           
+[14] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                        
+[15] " $ violations:List of 2"                                                                                                                                      
+[16] " - attr(*, \"class\")= chr \"qcc\""                                                                                                                           </code></pre>
+</div>
+</div>
+<p>Step 4: All points fall between 0 and 15. The process appears in control.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="c-chart-nonconformities" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="c-chart-nonconformities"><span class="header-section-number">7.4</span> c-Chart (Nonconformities)</h2>
+<section id="introduction" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">7.4.1</span> Introduction</h3>
+<p>A <strong>c-chart</strong> is used to monitor the number of <strong>nonconformities (defects)</strong> found in a product, process, or service, when the <strong>sample size is constant</strong>.<br>
+Unlike the <strong>p-chart</strong> or <strong>np-chart</strong> which monitor defective units, the c-chart monitors the <strong>count of defects</strong> per inspection unit (e.g., scratches, dents, holes, errors).</p>
+<ul>
+<li><strong>Unit of product</strong>: One physical or logical unit that can contain multiple defects.<br>
+</li>
+<li><strong>Nonconformity</strong>: A specific instance of a defect, fault, or error (e.g., misspelling in a document, bubble in a paint job).<br>
+</li>
+<li>Each unit may have multiple defects.</li>
+</ul>
+<hr>
+</section>
+<section id="when-to-use" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="when-to-use"><span class="header-section-number">7.4.2</span> When to Use</h3>
+<ul>
+<li>The sample (inspection area or unit) size is <strong>constant</strong>.<br>
+</li>
+<li>Each item can have <strong>more than one defect</strong>.<br>
+</li>
+<li>You want to track the <strong>total number of defects per unit</strong> over time.</li>
+</ul>
+<p>Examples: - Number of <strong>typo errors per page</strong> in a report.<br>
+- Number of <strong>paint bubbles per car door</strong>.<br>
+- Number of <strong>missing stitches per garment</strong>.</p>
+<p><strong>Formulae:</strong><br>
+<span class="math display">\[
+\bar{c} = \frac{\sum c_i}{k}
+\]</span> <span class="math display">\[
+UCL = \bar{c} + 3 \sqrt{\bar{c}}
+\]</span></p>
+<p><span class="math display">\[
+LCL = \bar{c} - 3 \sqrt{\bar{c}}
+\]</span></p>
+<p>(If LCL &lt; 0, set LCL = 0.)</p>
+</section>
+<section id="construction-steps" class="level3" data-number="7.4.3">
+<h3 data-number="7.4.3" class="anchored" data-anchor-id="construction-steps"><span class="header-section-number">7.4.3</span> Construction Steps</h3>
+<ol type="1">
+<li>Collect defect data from (k) samples (constant size).<br>
+</li>
+<li>Compute the average number of nonconformities:<br>
+<span class="math display">\[
+\bar{c} = \frac{\text{Total Defects}}{k}
+\]</span><br>
+</li>
+<li>Calculate CL, UCL, and LCL using the formulae above.<br>
+</li>
+<li>Plot number of defects for each sample.<br>
+</li>
+<li>Interpret the chart:
+<ul>
+<li>If points are within limits → process is <strong>in control</strong>.<br>
+</li>
+<li>If points fall outside limits → investigate for <strong>assignable cause</strong>.</li>
+</ul></li>
+</ol>
+<hr>
+</section>
+<section id="key-notes" class="level3" data-number="7.4.4">
+<h3 data-number="7.4.4" class="anchored" data-anchor-id="key-notes"><span class="header-section-number">7.4.4</span> Key Notes</h3>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>p/np-chart vs.&nbsp;c-chart</strong>:
+<ul>
+<li>p/np-chart looks at <strong>units defective</strong>.<br>
+</li>
+<li>c-chart looks at <strong>number of defects</strong>, even if multiple defects occur in one unit.<br>
+</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Constant area or unit is required</strong>.<br>
+If sample size varies, use a <strong>u-chart</strong> instead.<br>
+</li>
+</ul>
+</div>
+</div>
+<hr>
+</section>
+<section id="example-c-chart-for-printing-errors" class="level3" data-number="7.4.5">
+<h3 data-number="7.4.5" class="anchored" data-anchor-id="example-c-chart-for-printing-errors"><span class="header-section-number">7.4.5</span> Example — c-Chart for Printing Errors</h3>
+<p>A printing company monitors the <strong>number of misprints per page</strong>.<br>
+Each day, one page is selected (constant sample size = 1 page) and the number of misprints is recorded.<br>
+The data for 20 days are shown below:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Day</th>
+<th>Number of Misprints</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 1: Calculate</strong> <span class="math inline">\(\bar{c}\)</span> <span class="math display">\[
+\bar{c} = \frac{\text{Total Misprints}}{\text{Number of Samples}}
+= \frac{86}{20} = 4.3
+\]</span></p>
+<p><strong>Step 2: Control Limits</strong> <span class="math display">\[
+CL = \bar{c} = 4.3
+\]</span></p>
+<p><span class="math display">\[
+UCL = \bar{c} + 3\sqrt{\bar{c}} = 4.3 + 3\sqrt{4.3} \approx 10.5
+\]</span></p>
+<p><span class="math display">\[
+LCL = \bar{c} - 3\sqrt{\bar{c}} = 4.3 - 3\sqrt{4.3} \approx -1.9 \;\; \Rightarrow \; 0
+\]</span></p>
+<p><strong>Step 3: Interpretation</strong><br>
+- CL = 4.3<br>
+- UCL ≈ 10.5<br>
+- LCL = 0</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ch06_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "List of 11"                                                                                                                                                   
+ [2] " $ call      : language qcc(data = misprints, type = \"c\", sizes = sizes_c, main = \"c-Chart: Misprints per Page (Daily)\",      xlab = \"Day| __truncated__"
+ [3] " $ type      : chr \"c\""                                                                                                                                     
+ [4] " $ data.name : chr \"misprints\""                                                                                                                             
+ [5] " $ data      : num [1:20, 1] 3 5 4 2 6 3 7 5 2 4 ..."                                                                                                         
+ [6] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                        
+ [7] " $ statistics: Named num [1:20] 3 5 4 2 6 3 7 5 2 4 ..."                                                                                                      
+ [8] "  ..- attr(*, \"names\")= chr [1:20] \"1\" \"2\" \"3\" \"4\" ..."                                                                                             
+ [9] " $ sizes     : num [1:20] 1 1 1 1 1 1 1 1 1 1 ..."                                                                                                            
+[10] " $ center    : num 4.35"                                                                                                                                      
+[11] " $ std.dev   : num 2.09"                                                                                                                                      
+[12] " $ nsigmas   : num 3"                                                                                                                                         
+[13] " $ limits    : num [1, 1:2] 0 10.6"                                                                                                                           
+[14] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                        
+[15] " $ violations:List of 2"                                                                                                                                      
+[16] " - attr(*, \"class\")= chr \"qcc\""                                                                                                                           </code></pre>
+</div>
+</div>
+<p>All observed points (2–8 misprints per page) fall <strong>within control limits</strong>.<br>
+Therefore, the printing process is <strong>in statistical control</strong>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Key Insight:</strong> Although some days show higher misprints (like 8), they are still below the UCL. No corrective action is needed unless points exceed the control limits or show a trend.</p>
+</div>
+</div>
+</section>
+<section id="exercise-1-c-chart" class="level3" data-number="7.4.6">
+<h3 data-number="7.4.6" class="anchored" data-anchor-id="exercise-1-c-chart"><span class="header-section-number">7.4.6</span> Exercise 1 — c-Chart</h3>
+<p>A hospital records the <strong>number of medication errors per day</strong> in a particular ward.<br>
+Data for 15 consecutive days are shown below:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Day</th>
+<th>Number of Errors</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tasks for Students:</strong><br>
+1. Construct a <strong>c-chart</strong> for the data.<br>
+2. Identify the center line (CL), upper control limit (UCL), and lower control limit (LCL).<br>
+3. Interpret whether the process is in control.</p>
+<hr>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ch06_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "List of 11"                                                                                                                                                    
+ [2] " $ call      : language qcc(data = errors, type = \"c\", sizes = sizes_c, main = \"c-Chart: Medication Errors per Day\",      xlab = \"Day\", y| __truncated__"
+ [3] " $ type      : chr \"c\""                                                                                                                                      
+ [4] " $ data.name : chr \"errors\""                                                                                                                                 
+ [5] " $ data      : num [1:15, 1] 2 1 3 4 0 2 3 5 1 2 ..."                                                                                                          
+ [6] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                         
+ [7] " $ statistics: Named num [1:15] 2 1 3 4 0 2 3 5 1 2 ..."                                                                                                       
+ [8] "  ..- attr(*, \"names\")= chr [1:15] \"1\" \"2\" \"3\" \"4\" ..."                                                                                              
+ [9] " $ sizes     : num [1:15] 1 1 1 1 1 1 1 1 1 1 ..."                                                                                                             
+[10] " $ center    : num 2.33"                                                                                                                                       
+[11] " $ std.dev   : num 1.53"                                                                                                                                       
+[12] " $ nsigmas   : num 3"                                                                                                                                          
+[13] " $ limits    : num [1, 1:2] 0 6.92"                                                                                                                            
+[14] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                         
+[15] " $ violations:List of 2"                                                                                                                                       
+[16] " - attr(*, \"class\")= chr \"qcc\""                                                                                                                            </code></pre>
+</div>
+</div>
+<p><strong>Answer:</strong><br>
+• Average number of errors per day: <span class="math inline">\(bar{c} = 2.3\)</span>.<br>
+• UCL = <span class="math inline">\(\bar{c} + 3\sqrt{\bar{c}} \approx 6.9\)</span>.<br>
+• LCL = <span class="math inline">\(\bar{c} - 3\sqrt{\bar{c}} \approx -2.3 \Rightarrow 0\)</span>.<br>
+• All points fall within 0 and 6.9.<br>
+• ✅ The process is in statistical control.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2-c-chart-defects-in-castings" class="level3" data-number="7.4.7">
+<h3 data-number="7.4.7" class="anchored" data-anchor-id="exercise-2-c-chart-defects-in-castings"><span class="header-section-number">7.4.7</span> Exercise 2 — c-Chart (Defects in Castings)</h3>
+<p>A foundry inspects <strong>metal castings</strong> and records the <strong>number of surface defects per casting</strong>.<br>
+The results for 15 consecutive castings are shown below:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Casting No.</th>
+<th>Number of Defects</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tasks for Students:</strong><br>
+1. Construct a <strong>c-chart</strong> for the defects.<br>
+2. Determine CL, UCL, and LCL.<br>
+3. Comment on whether the casting process is in control.</p>
+<hr>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ch06_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "List of 11"                                                                                                                                                   
+ [2] " $ call      : language qcc(data = defects, type = \"c\", sizes = sizes_c, main = \"c-Chart: Surface Defects in Castings\",      xlab = \"Cast| __truncated__"
+ [3] " $ type      : chr \"c\""                                                                                                                                     
+ [4] " $ data.name : chr \"defects\""                                                                                                                               
+ [5] " $ data      : num [1:15, 1] 2 4 3 5 6 4 7 5 3 2 ..."                                                                                                         
+ [6] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                        
+ [7] " $ statistics: Named num [1:15] 2 4 3 5 6 4 7 5 3 2 ..."                                                                                                      
+ [8] "  ..- attr(*, \"names\")= chr [1:15] \"1\" \"2\" \"3\" \"4\" ..."                                                                                             
+ [9] " $ sizes     : num [1:15] 1 1 1 1 1 1 1 1 1 1 ..."                                                                                                            
+[10] " $ center    : num 4.47"                                                                                                                                      
+[11] " $ std.dev   : num 2.11"                                                                                                                                      
+[12] " $ nsigmas   : num 3"                                                                                                                                         
+[13] " $ limits    : num [1, 1:2] 0 10.8"                                                                                                                           
+[14] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                        
+[15] " $ violations:List of 2"                                                                                                                                      
+[16] " - attr(*, \"class\")= chr \"qcc\""                                                                                                                           </code></pre>
+</div>
+</div>
+<p>Answer: • <span class="math inline">\(\bar{c} = \frac{67}{15} \approx 4.47\)</span>.<br>
+• UCL = <span class="math inline">\(\bar{c} + 3\sqrt{\bar{c}} \approx 10.8\)</span>.<br>
+• LCL = <span class="math inline">\(\bar{c} - 3\sqrt{\bar{c}} \approx -1.9 \Rightarrow 0\)</span>.<br>
+• All points are within 0 and 10.8 → no out-of-control signals. • ✅ The process is in statistical control.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="u-chart-nonconformities-per-unit" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="u-chart-nonconformities-per-unit"><span class="header-section-number">7.5</span> u-Chart (Nonconformities per Unit)</h2>
+<section id="introduction-1" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="introduction-1"><span class="header-section-number">7.5.1</span> Introduction</h3>
+<p>The <strong>u-chart</strong> is an attribute control chart used when the number of nonconformities (defects) per unit is of interest, <strong>and the sample size varies</strong>.<br>
+It is an extension of the c-chart, which assumes a fixed sample size.</p>
+<p>Applications of u-charts include:<br>
+- Monitoring the average number of defects <strong>per unit</strong> in manufacturing.<br>
+- Tracking the number of <strong>errors per invoice</strong> in accounting.<br>
+- Measuring <strong>complaints per customer</strong> in service industries.<br>
+- Monitoring <strong>accidents per man-hour</strong> in safety management.</p>
+<p>A <strong>u-chart</strong> monitors the <strong>average number of defects per inspection unit</strong>, useful when the sample size or inspection area varies.</p>
+<p><strong>Formulae:</strong><br>
+<span class="math display">\[
+u_i = \frac{c_i}{n_i}
+\]</span></p>
+<p><span class="math display">\[
+\bar{u} = \frac{\sum c_i}{\sum n_i}
+\]</span></p>
+<p><span class="math display">\[
+UCL = \bar{u} + 3 \sqrt{\frac{\bar{u}}{n_i}}
+\]</span></p>
+<p><span class="math display">\[
+LCL = \bar{u} - 3 \sqrt{\frac{\bar{u}}{n_i}}
+\]</span></p>
+</section>
+<section id="interpretation" class="level3" data-number="7.5.2">
+<h3 data-number="7.5.2" class="anchored" data-anchor-id="interpretation"><span class="header-section-number">7.5.2</span> Interpretation</h3>
+<ul>
+<li>The center line (CL) represents the <strong>average defects per unit</strong>.<br>
+</li>
+<li>The control limits vary with the <strong>sample size</strong> (n_i).<br>
+</li>
+<li>Points outside the limits suggest the presence of <strong>special causes</strong> of variation.<br>
+</li>
+<li>Patterns or trends within limits (e.g., runs) should also be investigated.</li>
+</ul>
+<hr>
+</section>
+<section id="example-conceptual" class="level3" data-number="7.5.3">
+<h3 data-number="7.5.3" class="anchored" data-anchor-id="example-conceptual"><span class="header-section-number">7.5.3</span> Example (Conceptual)</h3>
+<p>A textile company inspects rolls of fabric of different lengths.<br>
+The number of defects per roll is recorded, but since roll length varies, the sample size (in meters of fabric) differs.<br>
+A u-chart helps standardize the measure to <strong>defects per meter</strong>, allowing valid comparisons across rolls.</p>
+<p><strong>Advantages of u-Chart</strong><br>
+- Adjusts naturally for variable sample sizes.<br>
+- More realistic for many real-world processes (e.g., invoices, hours worked, production runs).<br>
+- Helps avoid false signals that occur when using c-charts with varying inspection units.</p>
+<p><strong>Limitations</strong><br>
+- Assumes defects occur independently and randomly.<br>
+- May be less intuitive for operators compared to simpler charts like np-chart.</p>
+</section>
+<section id="exercise-1-u-chart" class="level3" data-number="7.5.4">
+<h3 data-number="7.5.4" class="anchored" data-anchor-id="exercise-1-u-chart"><span class="header-section-number">7.5.4</span> Exercise 1 — u-Chart</h3>
+<p>A textile mill inspects <strong>10 fabric rolls</strong>, each of <strong>100 meters</strong> in length.<br>
+The number of <strong>defects</strong> observed on each roll is recorded as follows:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Sample</th>
+<th style="text-align: center;">Defects (<span class="math inline">\(c_i\)</span>)</th>
+<th style="text-align: center;">Roll Length <span class="math inline">\((n_i)\)</span></th>
+<th>u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">100</td>
+<td></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">100</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">100</td>
+<td></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">100</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">100</td>
+<td></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">100</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">100</td>
+<td></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">100</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">100</td>
+<td></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">100</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tasks:</strong> 1. Compute <span class="math inline">\(u_i = \dfrac{c_i}{n_i}\)</span> for each sample.<br>
+2. Find the overall average <span class="math inline">\(\bar{u}\)</span>.<br>
+3. Construct a <strong>u-chart</strong> using the data.<br>
+4. Shade/plot the points on the blank control chart below.<br>
+5. Decide whether the process is in <strong>statistical control</strong>.</p>
+<hr>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Data:</strong> Defects per roll<br>
+<span class="math display">\[
+c = (12,\,10,\,18,\,9,\,20,\,11,\,15,\,8,\,22,\,14), \quad n_i = 100\ \text{m for all } i
+\]</span></p>
+<p><strong>Average nonconformities per meter</strong> <span class="math display">\[
+\bar{u}=\frac{\sum c_i}{\sum n_i}=\frac{139}{1000}=0.139
+\]</span></p>
+<p><strong>Control limits</strong> (since (n_i=100) for all samples, limits are constant): <span class="math display">\[
+UCL = \bar{u} + 3\sqrt{\frac{\bar{u}}{n}}
+= 0.139 + 3\sqrt{\frac{0.139}{100}}
+\approx \mathbf{0.2508}
+\]</span> <span class="math display">\[
+LCL = \bar{u} - 3\sqrt{\frac{\bar{u}}{n}}
+= 0.139 - 3\sqrt{\frac{0.139}{100}}
+\approx \mathbf{0.0272}
+\]</span></p>
+<p><strong>Interpretation:</strong><br>
+<span class="math inline">\(u_i\)</span> = <span class="math inline">\(c_i/100\)</span> are<br>
+(0.12, 0.10, 0.18, 0.09, 0.20, 0.11, 0.15, 0.08, 0.22, 0.14);<br>
+all points lie within (0.0272) to (0.2508) → <strong>process in statistical control</strong>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ch06_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "List of 11"                                                                                                                                                  
+ [2] " $ call      : language qcc(data = c_vec, type = \"u\", sizes = sizes, main = \"u-Chart: Defects per Meter (Roll length = 100 m)\",      xlab| __truncated__"
+ [3] " $ type      : chr \"u\""                                                                                                                                    
+ [4] " $ data.name : chr \"c_vec\""                                                                                                                                
+ [5] " $ data      : num [1:10, 1] 12 10 18 9 20 11 15 8 22 14"                                                                                                    
+ [6] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                       
+ [7] " $ statistics: Named num [1:10] 0.12 0.1 0.18 0.09 0.2 0.11 0.15 0.08 0.22 0.14"                                                                             
+ [8] "  ..- attr(*, \"names\")= chr [1:10] \"1\" \"2\" \"3\" \"4\" ..."                                                                                            
+ [9] " $ sizes     : num [1:10] 100 100 100 100 100 100 100 100 100 100"                                                                                           
+[10] " $ center    : num 0.139"                                                                                                                                    
+[11] " $ std.dev   : num 0.373"                                                                                                                                    
+[12] " $ nsigmas   : num 3"                                                                                                                                        
+[13] " $ limits    : num [1, 1:2] 0.0272 0.2508"                                                                                                                   
+[14] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                       
+[15] " $ violations:List of 2"                                                                                                                                     
+[16] " - attr(*, \"class\")= chr \"qcc\""                                                                                                                          </code></pre>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2-u-chart" class="level3" data-number="7.5.5">
+<h3 data-number="7.5.5" class="anchored" data-anchor-id="exercise-2-u-chart"><span class="header-section-number">7.5.5</span> Exercise 2 — u-Chart</h3>
+<p>A textile factory inspects <strong>10 rolls of fabric</strong>, each roll of equal length (100 m).<br>
+The number of defects per roll is recorded:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Roll</th>
+<th>Defects</th>
+<th>Defects per unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>8</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>9</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>11</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>14</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>10</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>13</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>7</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>16</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tasks for Students</strong><br>
+1. Construct a u-chart for the data.<br>
+2. Calculate the central line, UCL, and LCL.<br>
+3. Comment whether the process is under control.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Step 1: Calculate average nonconformities per unit</strong></p>
+<p><span class="math display">\[
+\bar{u} = \frac{\sum c_i}{\sum n_i}
+= \frac{115}{1000}
+= 0.115
+\]</span></p>
+<p><strong>Step 2: Control limits (all rolls are 100 m each)</strong></p>
+<p><span class="math display">\[
+UCL = \bar{u} + 3\sqrt{\frac{\bar{u}}{n}}
+= 0.115 + 3\sqrt{\frac{0.115}{100}}
+\approx 0.221
+\]</span></p>
+<p><span class="math display">\[
+LCL = \bar{u} - 3\sqrt{\frac{\bar{u}}{n}}
+= 0.115 - 3\sqrt{\frac{0.115}{100}}
+\approx 0.009
+\]</span></p>
+<p>(Since LCL is positive, we keep it; if negative, set to 0.)</p>
+<p><strong>Step 3: Interpretation</strong><br>
+Defect rates per roll <span class="math inline">\((u_i)\)</span> are: 0.08, 0.12, 0.15, 0.09, 0.11, 0.14, 0.10, 0.13, 0.07, 0.16.<br>
+All points fall within 0.009 and 0.221 → <strong>process is in statistical control</strong>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ch06_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "List of 11"                                                                                                                                                    
+ [2] " $ call      : language qcc(data = c_vec, type = \"u\", sizes = sizes, main = \"u-Chart: Defects per 100 m Roll\",      xlab = \"Roll\", ylab =| __truncated__"
+ [3] " $ type      : chr \"u\""                                                                                                                                      
+ [4] " $ data.name : chr \"c_vec\""                                                                                                                                  
+ [5] " $ data      : num [1:10, 1] 8 12 15 9 11 14 10 13 7 16"                                                                                                       
+ [6] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                         
+ [7] " $ statistics: Named num [1:10] 0.08 0.12 0.15 0.09 0.11 0.14 0.1 0.13 0.07 0.16"                                                                              
+ [8] "  ..- attr(*, \"names\")= chr [1:10] \"1\" \"2\" \"3\" \"4\" ..."                                                                                              
+ [9] " $ sizes     : num [1:10] 100 100 100 100 100 100 100 100 100 100"                                                                                             
+[10] " $ center    : num 0.115"                                                                                                                                      
+[11] " $ std.dev   : num 0.339"                                                                                                                                      
+[12] " $ nsigmas   : num 3"                                                                                                                                          
+[13] " $ limits    : num [1, 1:2] 0.0133 0.2167"                                                                                                                     
+[14] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                         
+[15] " $ violations:List of 2"                                                                                                                                       
+[16] " - attr(*, \"class\")= chr \"qcc\""                                                                                                                            </code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="exercise-3-u-chart-service-patient-record-errors" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="exercise-3-u-chart-service-patient-record-errors"><span class="header-section-number">7.6</span> Exercise 3 — u-Chart (Service: Patient Record Errors)</h2>
+<p>A hospital’s HIM department audits <strong>batches of 50 patient records</strong> each day and counts the <strong>number of documentation errors</strong> per batch.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Day</th>
+<th>Errors (cᵢ)</th>
+<th>Records Audited (nᵢ)</th>
+<th>Error per record</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>5</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>7</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>3</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>6</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>4</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>8</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>5</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>9</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>4</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>6</td>
+<td>50</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tasks for Students</strong><br>
+1. Compute the <strong>errors per record</strong> <span class="math inline">\(u_i = c_i/n_i\)</span> for each day.<br>
+2. Calculate the overall average <span class="math inline">\(\bar{u}\)</span>.<br>
+3. Construct a <strong>u-chart</strong> (errors per record).<br>
+4. Decide whether the process is <strong>in control</strong>.</p>
+<hr>
+<div class="callout callout-style-default callout-tip callout-titled" title="Answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Step 1 —</strong> <span class="math inline">\(\bar{u}\)</span>:<br>
+<span class="math display">\[
+\bar{u}=\frac{\sum c_i}{\sum n_i}=\frac{57}{500}=0.114
+\]</span></p>
+<p><strong>Step 2 — Control limits (constant (n=50)):</strong><br>
+<span class="math display">\[
+UCL=\bar{u}+3\sqrt{\frac{\bar{u}}{n}}=0.114+3\sqrt{\frac{0.114}{50}}\approx 0.257
+\]</span><br>
+<span class="math display">\[
+LCL=\bar{u}-3\sqrt{\frac{\bar{u}}{n}}=0.114-3\sqrt{\frac{0.114}{50}}\approx -0.029\ \Rightarrow\ 0
+\]</span></p>
+<p><strong>Step 3 — Interpretation:</strong><br>
+Daily <span class="math inline">\((u_i = c_i/50 =\)</span> (0.10, 0.14, 0.06, 0.12, 0.08, 0.16, 0.10, 0.18, 0.08, 0.12).<br>
+All points lie within <strong>[0, 0.257]</strong>, with no unusual trends/runs → <strong>process in statistical control</strong>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ch06_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "List of 11"                                                                                                                                                  
+ [2] " $ call      : language qcc(data = c_vec, type = \"u\", sizes = sizes, main = \"u-Chart: Documentation Errors per Record (n = 50 per day)\", | __truncated__"
+ [3] " $ type      : chr \"u\""                                                                                                                                    
+ [4] " $ data.name : chr \"c_vec\""                                                                                                                                
+ [5] " $ data      : num [1:10, 1] 5 7 3 6 4 8 5 9 4 6"                                                                                                            
+ [6] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                       
+ [7] " $ statistics: Named num [1:10] 0.1 0.14 0.06 0.12 0.08 0.16 0.1 0.18 0.08 0.12"                                                                             
+ [8] "  ..- attr(*, \"names\")= chr [1:10] \"1\" \"2\" \"3\" \"4\" ..."                                                                                            
+ [9] " $ sizes     : num [1:10] 50 50 50 50 50 50 50 50 50 50"                                                                                                     
+[10] " $ center    : num 0.114"                                                                                                                                    
+[11] " $ std.dev   : num 0.338"                                                                                                                                    
+[12] " $ nsigmas   : num 3"                                                                                                                                        
+[13] " $ limits    : num [1, 1:2] 0 0.257"                                                                                                                         
+[14] "  ..- attr(*, \"dimnames\")=List of 2"                                                                                                                       
+[15] " $ violations:List of 2"                                                                                                                                     
+[16] " - attr(*, \"class\")= chr \"qcc\""                                                                                                                          </code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="summary" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">7.7</span> Summary</h2>
+<ul>
+<li><strong>p-chart</strong>: proportion defective (sample size may vary).<br>
+</li>
+<li><strong>np-chart</strong>: number defective (sample size fixed).<br>
+</li>
+<li><strong>c-chart</strong>: number of nonconformities (fixed area/sample).<br>
+</li>
+<li><strong>u-chart</strong>: nonconformities per unit (variable area/sample).</li>
+</ul>
+<p>All four attribute control charts are widely used in both <strong>manufacturing</strong> and <strong>service industries</strong>, ensuring processes remain stable and sources of variation are identified quickly.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch05.html" class="pagination-link" aria-label="Control Charts for Variables">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Control Charts for Variables</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch07.html" class="pagination-link" aria-label="Applications in Industry">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Applications in Industry</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

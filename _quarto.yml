@@ -1,0 +1,48 @@
+project:
+  type: book
+  output-dir: docs
+website:
+  title: "STA323"
+  site-url: https://CikSuriyati.github.io/STA323  # set this!
+
+book:
+  title: "STA323: Introduction to Quality Control"
+  author: "Suriyati Ujang"
+  date: "2025-10-06"   # single valid date
+  chapters:
+    - index.qmd
+    - ch01.qmd
+    - ch02.qmd
+    - ch03.qmd
+    - ch04.qmd
+    - ch05.qmd
+    - ch06.qmd
+    - ch07.qmd
+    - appendix.qmd
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    number-section-headings: true
+    css: styles/branding.scss   # ensure this line exists
+  pdf:
+    documentclass: book
+    geometry: a4paper, top=25mm, bottom=25mm, left=20mm, right=20mm
+    default-image:
+      out-width: "0.7\\linewidth"
+  epub: default
+  docx: default   
+execute:
+  echo: false
+  warning: false
+  message: false
+
+crossref:
+  fig-prefix: Figure
+  tbl-prefix: Table
+  eq-prefix: Equation
+  
+mermaid:
+  width: 650
+  height: 380

@@ -1,0 +1,72 @@
+# Applications in Industry
+
+## Learning Outcomes
+- Apply QC tools in manufacturing and service contexts.
+- Discuss adaptations in transportation, banking, and agriculture.
+- Evaluate similarities and differences in how QC concepts transfer across sectors.
+
+---
+
+## Manufacturing
+In manufacturing, quality control (QC) tools are essential for monitoring **production consistency, defect reduction, and process optimization**.  
+- **Check sheets** record defects by type or location (e.g., scratches on a car panel).  
+- **Pareto charts** highlight the most frequent defect types, supporting prioritization.  
+- **Control charts (X̄–R, X̄–S, p, c, u)** monitor process stability and highlight special causes of variation.  
+- **Scatter diagrams** explore relationships between variables such as machine temperature and product dimensions.  
+
+**Example:**  
+An automotive factory uses an X̄–R chart to monitor the diameter of piston rings. Out-of-control points prompt immediate inspection of machines, reducing costly recalls.
+
+---
+
+## Service
+Services involve **intangibles**, but QC tools adapt by focusing on customer interaction and process times.  
+- **Check sheets** may record the number of customer complaints by category (billing, delays, staff attitude).  
+- **Flowcharts** map service processes (e.g., patient registration in a hospital).  
+- **Control charts for attributes (p-chart, u-chart)** are useful for monitoring error rates in call centers or insurance claim processing.  
+
+**Example:**  
+A hospital tracks patient waiting times using an **X̄–S chart**. When the chart shows special cause variation, the hospital re-designs scheduling to reduce bottlenecks.
+
+---
+
+## Transportation
+In transportation (airlines, logistics, railways), QC ensures **safety, punctuality, and efficiency**.  
+- **Pareto analysis** identifies major sources of flight delays (weather, maintenance, crew shortages).  
+- **Cause-and-effect (Ishikawa) diagrams** help analyze accidents or delays.  
+- **Control charts** can monitor on-time performance percentages daily.  
+
+**Example:**  
+A logistics company applies a **p-chart** to monitor the fraction of damaged packages during transit. Corrective measures are implemented when the process exceeds the UCL.
+
+---
+
+## Banking
+Banking and finance rely on **accuracy, speed, and trust**. QC tools are adapted to track **errors in transactions, customer satisfaction, and fraud monitoring**.  
+- **Check sheets** record types of transaction errors (data entry, system downtime).  
+- **Histograms** analyze loan processing times.  
+- **Pareto charts** identify the most frequent complaint categories (ATM failures, online banking downtime, delays in loan approval).  
+
+**Example:**  
+A bank monitors the percentage of erroneous transactions using a **u-chart**. When errors spike, training sessions for staff and system checks are triggered.
+
+---
+
+## Agriculture
+Agriculture applies QC tools to ensure **food safety, yield consistency, and supply chain quality**.  
+- **Control charts** track variations in moisture content, crop weight, or milk fat percentage.  
+- **Scatter diagrams** explore relationships between fertilizer use and crop yield.  
+- **Flowcharts** visualize steps in food processing (from harvesting to packaging).  
+
+**Example:**  
+A dairy cooperative uses an **X̄–R chart** to monitor butterfat content in milk deliveries. If the values fall below the LCL, farmers are alerted to adjust feed or milking practices.
+
+---
+
+## Summary
+- **Manufacturing** focuses on defect rates and machine performance.  
+- **Service** and **banking** emphasize error rates, complaints, and customer satisfaction.  
+- **Transportation** prioritizes timeliness and safety.  
+- **Agriculture** ensures product consistency and food safety.  
+
+Despite sectoral differences, the **7 QC tools** remain applicable, showing their universality in improving processes and outcomes.
